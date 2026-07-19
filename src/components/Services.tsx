@@ -1,5 +1,7 @@
+import Image from "next/image";
 import { services } from "@/data/services";
 import { Reveal } from "@/components/Reveal";
+import { Button } from "@/components/Button";
 
 export function Services() {
   return (
@@ -7,17 +9,20 @@ export function Services() {
       <div className="mx-auto max-w-[90rem] px-6 sm:px-10">
         <Reveal variant="blur">
           <h2 className="max-w-xl font-display text-3xl font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-4xl">
-            One craft, three formats.
+            Our Services
           </h2>
         </Reveal>
 
-        <div className="mt-14 divide-y divide-ink/10 border-t border-ink/10">
+        <div className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-8">
           {services.map((service, i) => (
             <Reveal key={service.code} delay={i * 0.08} y={16}>
-              <div className="group grid grid-cols-1 gap-3 py-10 sm:grid-cols-[8rem_1fr] sm:items-baseline sm:gap-10 md:grid-cols-[8rem_20rem_1fr]">
-                <span className="font-sans text-xs font-medium tracking-[0.08em] text-muted uppercase">
-                  {service.code}
-                </span>
+              <div className="group flex flex-col gap-5 border-t border-ink/10 pt-8">
+                <Image
+                  src={service.icon}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-12 w-12 opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+                />
                 <h3 className="font-display text-2xl font-medium text-ink transition-colors duration-300 group-hover:text-primary sm:text-3xl">
                   {service.name}
                 </h3>
@@ -28,6 +33,14 @@ export function Services() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal delay={0.2} y={16}>
+          <div className="mt-16">
+            <Button href="#contact" variant="primary" className="uppercase">
+              Tell us about your idea
+            </Button>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

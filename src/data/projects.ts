@@ -9,6 +9,8 @@ export type Project = {
   summary: string;
   image: string;
   imageAlt: string;
+  /** Optional reel/clip URL — when set, the card previews it on hover and the lightbox plays it instead of the still. */
+  video?: string;
 };
 
 /**

@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  /* Neutrals — chroma-0 near-black scale (The Tally Light Rule) */
-  --color-bg: oklch(0.1344 0 0);
-  --color-surface-1: oklch(0.1913 0 0);
-  --color-surface-2: oklch(0.2393 0 0);
-  --color-surface-3: oklch(0.285 0 0);
-  --color-ink: oklch(0.9612 0 0);
-  --color-muted: oklch(0.5964 0.008 10);
+  /* Neutrals — client-specified teal-tinted dark scale (2026-07 rebrand) */
+  --color-bg: #0c1011;
+  --color-surface-1: #1e292a;
+  --color-surface-2: #3d5154;
+  --color-surface-3: #557072;
+  --color-ink: #def1ff;
+  --color-muted: #99b0b8;
 
-  /* Recording Red — the one accent, used rarely (The Rarity Rule) */
-  --color-primary: oklch(0.55 0.19 10);
-  --color-primary-hover: oklch(0.62 0.19 10);
-  --color-primary-active: oklch(0.46 0.2 10);
+  /* Signal Yellow — the one accent, used rarely (The Rarity Rule) */
+  --color-primary: #f2b705;
+  --color-primary-hover: #ffc933;
+  --color-primary-active: #d9a100;
+  --color-on-primary: #0c1011;
 
   /* Motion */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -37,6 +38,7 @@
   --color-primary: var(--color-primary);
   --color-primary-hover: var(--color-primary-hover);
   --color-primary-active: var(--color-primary-active);
+  --color-on-primary: var(--color-on-primary);
 
   --font-display: var(--font-bodoni-moda), Georgia, serif;
   --font-sans: var(--font-be-vietnam-pro), -apple-system, "Segoe UI", sans-serif;

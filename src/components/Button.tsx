@@ -23,7 +23,7 @@ const base =
 
 const variants = {
   primary:
-    "bg-primary text-ink hover:bg-primary-hover active:bg-primary-active focus-visible:outline-primary-hover",
+    "bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-active focus-visible:outline-primary-hover",
   ghost:
     "border border-ink/25 text-ink hover:border-ink/60 focus-visible:outline-ink/60",
 };

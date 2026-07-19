@@ -83,19 +83,36 @@ export function Work() {
 }
 
 function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
   return (
     <button
       type="button"
       onClick={onOpen}
+      onMouseEnter={() => videoRef.current?.play()}
+      onMouseLeave={() => videoRef.current?.pause()}
       className="group relative block h-64 w-full overflow-hidden rounded-sm text-left sm:h-full"
     >
-      <Image
-        src={project.image}
-        alt={project.imageAlt}
-        fill
-        sizes="(max-width: 640px) 100vw, 50vw"
-        className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
-      />
+      {project.video ? (
+        <video
+          ref={videoRef}
+          src={project.video}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster={project.image}
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
+        />
+      ) : (
+        <Image
+          src={project.image}
+          alt={project.imageAlt}
+          fill
+          sizes="(max-width: 640px) 100vw, 50vw"
+          className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
+        />
+      )}
       <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/10 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-95" />
 
       <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-5">
@@ -144,13 +161,24 @@ function Lightbox({ project, onClose }: { project: Project | null; onClose: () =
           transition={{ duration: 0.35, ease: easeOutQuart }}
         >
           <div className="relative aspect-video w-full">
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              fill
-              sizes="90vw"
-              className="object-cover"
-            />
+            {project.video ? (
+              <video
+                src={project.video}
+                controls
+                autoPlay
+                playsInline
+                poster={project.image}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <Image
+                src={project.image}
+                alt={project.imageAlt}
+                fill
+                sizes="90vw"
+                className="object-cover"
+              />
+            )}
           </div>
           <div className="flex flex-col gap-3 p-6 sm:p-8">
             <div className="flex items-center justify-between gap-4">

@@ -65,8 +65,8 @@ export function Hero() {
             />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
           </span>
-          <span className="font-sans text-xs font-medium tracking-[0.08em] text-ink/70 uppercase">
-            Recording — Hanoi, Vietnam
+          <span className="font-sans text-sm font-medium tracking-[0.08em] text-ink/70 uppercase sm:text-base">
+            A Production House — Hanoi, Vietnam
           </span>
         </motion.div>
 
@@ -85,11 +85,11 @@ export function Hero() {
         </motion.p>
 
         <motion.div className="mt-10 flex flex-wrap items-center gap-4" {...rise(0.34)}>
-          <Button href={site.contact.phoneHref} variant="primary">
-            Start a project
+          <Button href={site.contact.phoneHref} variant="primary" className="uppercase">
+            Contact us now
           </Button>
           <Button href="#work" variant="ghost">
-            Watch the work
+            Watch our projects
           </Button>
         </motion.div>
       </motion.div>

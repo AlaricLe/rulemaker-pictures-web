@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { navLinks, site } from "@/data/site";
 import { Button } from "@/components/Button";
+import logo from "@/assets/brand/logo-transparent.png";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -38,11 +40,8 @@ export function Header() {
         }`}
       >
         <div className="mx-auto flex max-w-[90rem] items-center justify-between px-6 py-5 sm:px-10">
-          <a
-            href="#top"
-            className="font-display text-lg font-semibold tracking-tight text-ink sm:text-xl"
-          >
-            {site.shortName}
+          <a href="#top" className="flex items-center" aria-label={site.shortName}>
+            <Image src={logo} alt={site.shortName} priority className="h-8 w-auto sm:h-9" />
           </a>
 
           <nav className="hidden items-center gap-10 md:flex" aria-label="Primary">
@@ -58,8 +57,8 @@ export function Header() {
           </nav>
 
           <div className="hidden md:block">
-            <Button href={site.contact.phoneHref} variant="primary" className="text-xs">
-              Start a project
+            <Button href={site.contact.phoneHref} variant="primary" className="text-xs uppercase">
+              Start your project
             </Button>
           </div>
 
@@ -87,9 +86,7 @@ export function Header() {
             transition={{ duration: 0.25, ease: [0.25, 1, 0.5, 1] }}
           >
             <div className="flex items-center justify-between px-6 py-5">
-              <span className="font-display text-lg font-semibold text-ink">
-                {site.shortName}
-              </span>
+              <Image src={logo} alt={site.shortName} className="h-8 w-auto" />
               <button
                 type="button"
                 className="flex h-11 w-11 items-center justify-center text-ink"
@@ -120,8 +117,8 @@ export function Header() {
             </nav>
 
             <div className="border-t border-ink/10 px-8 py-8">
-              <Button href={site.contact.phoneHref} variant="primary" className="w-full">
-                Start a project
+              <Button href={site.contact.phoneHref} variant="primary" className="w-full uppercase">
+                Start your project
               </Button>
             </div>
           </motion.div>

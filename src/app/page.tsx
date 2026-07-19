@@ -5,6 +5,7 @@ import { Services } from "@/components/Services";
 import { Work } from "@/components/Work";
 import { Process } from "@/components/Process";
 import { About } from "@/components/About";
+import { Partners } from "@/components/Partners";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
@@ -16,9 +17,10 @@ export default function Home() {
       <main id="main-content" className="flex-1">
         <Hero />
         <Work />
-        <Services />
-        <Process />
         <About />
+        <Services />
+        <Partners />
+        <Process />
         <Contact />
       </main>
       <Footer />

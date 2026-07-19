@@ -15,11 +15,18 @@ export const site = {
     contactName: "Mr. Minh",
     email: "rulemakerpicturesvn@gmail.com",
   },
+  // TODO: placeholder handles — swap for the studio's real profile URLs once the client confirms them.
+  socials: {
+    instagram: "https://instagram.com/rulermakerpictures",
+    facebook: "https://facebook.com/rulermakerpictures",
+    vimeo: "https://vimeo.com/rulermakerpictures",
+  },
 } as const;
 
 export const navLinks = [
   { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
   { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Partners", href: "#partners" },
   { label: "Contact", href: "#contact" },
 ] as const;

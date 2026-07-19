@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
-import logoMonogramWall from "@/assets/brand/logo-monogram-wall.png";
+import logoGlassMonogram from "@/assets/brand/logo-glass-monogram.png";
 
 export function About() {
   return (
@@ -9,8 +9,8 @@ export function About() {
         <Reveal variant="clip" className="order-2 overflow-hidden rounded-sm md:order-1">
           <div className="relative aspect-[4/5] w-full">
             <Image
-              src={logoMonogramWall}
-              alt="The RulerMaker Pictures monogram, cast in brushed chrome and lit across a shadowed wall."
+              src={logoGlassMonogram}
+              alt="The RulerMaker Pictures monogram, rendered in polished glass and lit across a shadowed wall."
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover"

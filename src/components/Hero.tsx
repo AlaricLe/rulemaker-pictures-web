@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { site } from "@/data/site";
 import { Button } from "@/components/Button";
@@ -40,13 +39,14 @@ export function Hero() {
         className="absolute inset-0"
         style={prefersReducedMotion ? undefined : { y: bgY }}
       >
-        <Image
-          src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=2400&q=80"
-          alt="A vintage film projector casting light through smoke in a dark room."
-          fill
-          priority
-          sizes="100vw"
-          className={`object-cover ${prefersReducedMotion ? "" : "animate-hero-zoom"}`}
+        <video
+          src="/videos/hero-bg.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          className="h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-bg/55" />
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/40 to-transparent" />
@@ -65,20 +65,20 @@ export function Hero() {
             />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-red-600" />
           </span>
-          <span className="font-sans text-lg font-medium tracking-[0.08em] text-ink/70 uppercase sm:text-xl">
+          <span className="font-sans text-sm font-medium tracking-[0.08em] text-ink/70 uppercase sm:text-base">
             A Production House — Hanoi, Vietnam
           </span>
         </motion.div>
 
         <motion.h1
-          className="mt-6 max-w-4xl font-display text-5xl font-semibold leading-[1.02] tracking-[-0.02em] text-ink sm:text-7xl md:text-[5.5rem]"
+          className="mt-6 max-w-4xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-5xl md:text-6xl"
           {...rise(0.1)}
         >
           We don&rsquo;t make it look like everyone else&rsquo;s.
         </motion.h1>
 
         <motion.p
-          className="mt-6 max-w-[46ch] text-base leading-relaxed text-pretty text-ink/80 sm:text-lg"
+          className="mt-6 max-w-[46ch] text-sm leading-relaxed text-pretty text-ink/80 sm:text-base"
           {...rise(0.22)}
         >
           {site.description}

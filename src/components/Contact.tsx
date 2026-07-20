@@ -69,7 +69,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <h2 className="max-w-md font-display text-3xl font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-4xl">
+          <h2 className="max-w-md font-display text-[2.8125rem] font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-[3.375rem]">
             Get in touch.
           </h2>
           <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-ink/70">

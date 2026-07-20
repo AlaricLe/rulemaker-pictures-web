@@ -15,11 +15,11 @@ export const site = {
     contactName: "Mr. Minh",
     email: "rulemakerpicturesvn@gmail.com",
   },
-  // TODO: placeholder handles — swap for the studio's real profile URLs once the client confirms them.
   socials: {
-    instagram: "https://instagram.com/rulermakerpictures",
-    facebook: "https://facebook.com/rulermakerpictures",
-    vimeo: "https://vimeo.com/rulermakerpictures",
+    instagram: "https://www.instagram.com/rulemakerpicturesvn/?hl=en",
+    facebook: "https://www.facebook.com/rulemakerpicturesvn",
+    vimeo: "https://vimeo.com/user84304868",
+    zalo: "https://zalo.me/0912171096",
   },
 } as const;
 

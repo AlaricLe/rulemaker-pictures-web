@@ -39,6 +39,15 @@ export function Footer() {
             >
               <VimeoIcon />
             </a>
+            <a
+              href={site.socials.zalo}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label="RulerMaker Pictures on Zalo"
+              className="text-ink/70 transition-colors duration-200 hover:text-primary"
+            >
+              <ZaloIcon />
+            </a>
           </div>
         </div>
 
@@ -124,6 +133,26 @@ function FacebookIcon() {
         d="M14.5 8.5H16.5V5.3C16.16 5.26 15 5.17 13.65 5.17C10.82 5.17 8.89 6.91 8.89 10.08V12.7H5.75V16.28H8.89V22H12.58V16.28H15.6L16.08 12.7H12.58V10.44C12.58 9.4 12.86 8.5 14.5 8.5Z"
         stroke="currentColor"
         strokeWidth="1.3"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ZaloIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M12 3.5C6.75 3.5 2.5 7.14 2.5 11.62C2.5 14.5 4.27 17.03 7 18.53C6.82 19.2 6.42 20.4 6.32 20.75C6.19 21.19 6.5 21.24 6.7 21.11C6.86 21 8.86 19.66 9.75 19.06C10.47 19.19 11.22 19.25 12 19.25C17.25 19.25 21.5 15.61 21.5 11.13C21.5 6.65 17.25 3.5 12 3.5Z"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M8.2 9.6H11.4L8.2 13.6H11.6M13 9.6V13.6M14 9.6H16.3L14 13.6H16.4"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeLinecap="round"
         strokeLinejoin="round"
       />
     </svg>

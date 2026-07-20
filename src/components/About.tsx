@@ -1,25 +1,25 @@
-import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
-import logoGlassMonogram from "@/assets/brand/logo-glass-monogram.png";
 
 export function About() {
   return (
-    <section id="about" className="border-t border-ink/10 bg-bg py-24 sm:py-32">
-      <div className="mx-auto grid max-w-[90rem] grid-cols-1 gap-12 px-6 sm:px-10 md:grid-cols-2 md:gap-16 lg:grid-cols-[1fr_1.2fr]">
-        <Reveal variant="clip" className="order-2 overflow-hidden rounded-sm md:order-1">
-          <div className="relative aspect-[4/5] w-full">
-            <Image
-              src={logoGlassMonogram}
-              alt="The RulerMaker Pictures monogram, rendered in polished glass and lit across a shadowed wall."
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-        </Reveal>
+    <section id="about" className="relative overflow-hidden border-t border-ink/10 py-24 sm:py-32">
+      <div className="absolute inset-0">
+        <video
+          src="/videos/about-bg.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-bg/75" />
+        <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/30 to-transparent" />
+      </div>
 
-        <Reveal delay={0.1} variant="blur" className="order-1 flex flex-col justify-center md:order-2">
-          <h2 className="max-w-md font-display text-3xl font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-4xl">
+      <div className="relative mx-auto max-w-[90rem] px-6 sm:px-10">
+        <Reveal variant="blur" className="max-w-2xl">
+          <h2 className="max-w-md font-display text-[2.8125rem] font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-[3.375rem]">
             Based in Hanoi. Built to not look like the shelf.
           </h2>
 

@@ -35,7 +35,7 @@ export function Work() {
       <div className="mx-auto max-w-[90rem] px-6 sm:px-10">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <Reveal variant="blur">
-            <h2 className="max-w-xl font-display text-3xl font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-4xl">
+            <h2 className="max-w-xl font-display text-[2.8125rem] font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-[3.375rem]">
               Selected work.
             </h2>
           </Reveal>

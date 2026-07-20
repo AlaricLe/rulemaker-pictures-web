@@ -8,7 +8,7 @@ export function Services() {
     <section id="services" className="border-t border-ink/10 bg-bg py-24 sm:py-32">
       <div className="mx-auto max-w-[90rem] px-6 sm:px-10">
         <Reveal variant="blur">
-          <h2 className="max-w-xl font-display text-3xl font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-4xl">
+          <h2 className="max-w-xl font-display text-[2.8125rem] font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-[3.375rem]">
             Our Services
           </h2>
         </Reveal>

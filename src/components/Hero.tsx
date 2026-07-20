@@ -59,13 +59,13 @@ export function Hero() {
         <motion.div className="flex items-center gap-2.5" {...rise(0)}>
           <span className="relative flex h-2 w-2">
             <span
-              className={`absolute inline-flex h-full w-full rounded-full bg-primary opacity-75 ${
+              className={`absolute inline-flex h-full w-full rounded-full bg-red-600 opacity-75 ${
                 prefersReducedMotion ? "" : "animate-ping-slow"
               }`}
             />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-red-600" />
           </span>
-          <span className="font-sans text-sm font-medium tracking-[0.08em] text-ink/70 uppercase sm:text-base">
+          <span className="font-sans text-lg font-medium tracking-[0.08em] text-ink/70 uppercase sm:text-xl">
             A Production House — Hanoi, Vietnam
           </span>
         </motion.div>

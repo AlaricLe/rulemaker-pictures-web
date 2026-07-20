@@ -41,7 +41,7 @@ export function Header() {
       >
         <div className="mx-auto flex max-w-[90rem] items-center justify-between px-6 py-3 sm:px-10">
           <a href="#top" className="flex items-center" aria-label={site.shortName}>
-            <Image src={logo} alt={site.shortName} priority className="h-16 w-auto sm:h-24" />
+            <Image src={logo} alt={site.shortName} priority className="h-9 w-auto sm:h-12" />
           </a>
 
           <nav className="hidden items-center gap-10 md:flex" aria-label="Primary">
@@ -49,7 +49,7 @@ export function Header() {
               <a
                 key={link.href}
                 href={link.href}
-                className="font-sans text-sm text-ink/80 transition-colors duration-200 hover:text-ink"
+                className="font-sans text-base text-ink/80 transition-colors duration-200 hover:text-ink"
               >
                 {link.label}
               </a>
@@ -86,7 +86,7 @@ export function Header() {
             transition={{ duration: 0.25, ease: [0.25, 1, 0.5, 1] }}
           >
             <div className="flex items-center justify-between px-6 py-5">
-              <Image src={logo} alt={site.shortName} className="h-14 w-auto" />
+              <Image src={logo} alt={site.shortName} className="h-9 w-auto" />
               <button
                 type="button"
                 className="flex h-11 w-11 items-center justify-center text-ink"

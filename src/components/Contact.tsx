@@ -61,7 +61,7 @@ export function Contact() {
               src={`https://www.google.com/maps?q=${encodeURIComponent(
                 site.address.mapQuery,
               )}&output=embed`}
-              className="h-64 w-full grayscale invert-[0.92] contrast-[0.9]"
+              className="h-64 w-full"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />

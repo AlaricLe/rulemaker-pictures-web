@@ -28,7 +28,7 @@ No test suite is configured.
 
 ## Architecture
 
-Single-page marketing site (Next.js App Router). `src/app/page.tsx` is the only route and simply composes every section in scroll order: `Header`/`ScrollProgress` → `Hero` → `Work` → `About` → `Services` → `Partners` → `Process` → `Contact` → `Footer`.
+Single-page marketing site (Next.js App Router). `src/app/page.tsx` is the only route and simply composes every section in scroll order: `Header`/`ScrollProgress` → `Hero` → `About` → `Services` → `Process` → `Work` → `Partners` → `Contact` → `Footer`. Nav labels (`site.ts`) intentionally diverge from component names — "About us" → `About`, "Our Services" → `Services`, "Our project" → `Work`.
 
 - **`src/components/`** — one file per section/primitive.
   - `Reveal.tsx` is the shared scroll-reveal wrapper (built on `motion/react`, used by nearly every section). It has three variants: `"rise"` (opacity+y, default), `"blur"` (opacity+y+filter blur, used on section headings), and `"clip"` (clip-path wipe, used on images/portfolio cards). Its `whileInView` viewport margin is intentionally asymmetric (`"0px 0px -120px 0px"`) so content sitting at the very top of a freshly-scrolled-to section still triggers.

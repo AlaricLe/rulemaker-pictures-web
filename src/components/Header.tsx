@@ -5,12 +5,15 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { navLinks, site } from "@/data/site";
 import { Button } from "@/components/Button";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useLanguage } from "@/i18n/LanguageProvider";
 import logo from "@/assets/brand/logo-transparent.png";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const { t } = useLanguage();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 64);
@@ -51,21 +54,22 @@ export function Header() {
                 href={link.href}
                 className="font-sans text-base text-ink/80 transition-colors duration-200 hover:text-ink"
               >
-                {link.label}
+                {t.nav[link.key]}
               </a>
             ))}
           </nav>
 
-          <div className="hidden md:block">
-            <Button href={site.contact.phoneHref} variant="primary" className="text-xs uppercase">
-              Start your project
+          <div className="hidden items-center gap-6 md:flex">
+            <LanguageSwitcher />
+            <Button href="#contact" variant="primary" className="text-xs uppercase">
+              {t.common.startProject}
             </Button>
           </div>
 
           <button
             type="button"
             className="flex h-11 w-11 items-center justify-center text-ink md:hidden"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? t.common.closeMenu : t.common.openMenu}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             onClick={() => setMenuOpen((v) => !v)}
@@ -90,7 +94,7 @@ export function Header() {
               <button
                 type="button"
                 className="flex h-11 w-11 items-center justify-center text-ink"
-                aria-label="Close menu"
+                aria-label={t.common.closeMenu}
                 onClick={() => setMenuOpen(false)}
               >
                 <MenuIcon open={true} />
@@ -111,14 +115,20 @@ export function Header() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, delay: i * 0.05, ease: [0.25, 1, 0.5, 1] }}
                 >
-                  {link.label}
+                  {t.nav[link.key]}
                 </motion.a>
               ))}
             </nav>
 
-            <div className="border-t border-ink/10 px-8 py-8">
-              <Button href={site.contact.phoneHref} variant="primary" className="w-full uppercase">
-                Start your project
+            <div className="flex items-center justify-between border-t border-ink/10 px-8 py-8">
+              <LanguageSwitcher />
+              <Button
+                href="#contact"
+                variant="primary"
+                className="uppercase"
+                onClick={() => setMenuOpen(false)}
+              >
+                {t.common.startProject}
               </Button>
             </div>
           </motion.div>

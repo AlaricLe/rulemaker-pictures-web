@@ -5,8 +5,18 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { projectCategories, projects, type Project, type ProjectCategory } from "@/data/projects";
 import { Reveal } from "@/components/Reveal";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import type { Dictionary, Locale } from "@/i18n/types";
 
 const easeOutQuart = [0.25, 1, 0.5, 1] as const;
+
+function formatProjectDate(date: string, locale: Locale) {
+  return new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-US", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(`${date}T00:00:00`));
+}
 
 // Bento-style span pattern for a 6-column desktop grid — asymmetric on
 // purpose (brand.md permits art direction per section over identical cards).
@@ -24,6 +34,7 @@ type Filter = "All" | ProjectCategory;
 export function Work() {
   const [filter, setFilter] = useState<Filter>("All");
   const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const { t, locale } = useLanguage();
 
   const filtered = useMemo(
     () => (filter === "All" ? projects : projects.filter((p) => p.category === filter)),
@@ -36,12 +47,16 @@ export function Work() {
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <Reveal variant="blur">
             <h2 className="max-w-xl font-display text-[2.8125rem] font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-[3.375rem]">
-              Selected work.
+              {t.work.heading}
             </h2>
           </Reveal>
 
           <Reveal delay={0.1} y={16}>
-            <div className="flex flex-wrap gap-x-6 gap-y-2" role="group" aria-label="Filter by category">
+            <div
+              className="flex flex-wrap gap-x-6 gap-y-2"
+              role="group"
+              aria-label={t.work.filterAriaLabel}
+            >
               {(["All", ...projectCategories] as Filter[]).map((category) => (
                 <button
                   key={category}
@@ -52,7 +67,7 @@ export function Work() {
                     filter === category ? "text-primary" : "text-ink/60 hover:text-ink"
                   }`}
                 >
-                  {category}
+                  {category === "All" ? t.work.filterAll : t.work.categories[category]}
                 </button>
               ))}
             </div>
@@ -67,23 +82,30 @@ export function Work() {
               variant="clip"
               className={spanPattern[i % spanPattern.length]}
             >
-              <ProjectCard project={project} onOpen={() => setActiveProject(project)} />
+              <ProjectCard project={project} t={t} onOpen={() => setActiveProject(project)} />
             </Reveal>
           ))}
         </div>
 
-        {filtered.length === 0 && (
-          <p className="mt-12 text-sm text-muted">No projects in this category yet.</p>
-        )}
+        {filtered.length === 0 && <p className="mt-12 text-sm text-muted">{t.work.emptyMessage}</p>}
       </div>
 
-      <Lightbox project={activeProject} onClose={() => setActiveProject(null)} />
+      <Lightbox project={activeProject} t={t} locale={locale} onClose={() => setActiveProject(null)} />
     </section>
   );
 }
 
-function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
+function ProjectCard({
+  project,
+  t,
+  onOpen,
+}: {
+  project: Project;
+  t: Dictionary;
+  onOpen: () => void;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const copy = t.work.projects[project.slug];
 
   return (
     <button
@@ -101,13 +123,13 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
           loop
           playsInline
           preload="metadata"
-          poster={project.image}
+          poster={project.image.src}
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
         />
       ) : (
         <Image
           src={project.image}
-          alt={project.imageAlt}
+          alt={copy.imageAlt}
           fill
           sizes="(max-width: 640px) 100vw, 50vw"
           className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
@@ -117,10 +139,10 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
 
       <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-5">
         <span className="font-sans text-xs font-medium tracking-[0.08em] text-primary uppercase opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          {project.category} · {project.year}
+          {t.work.categories[project.category]} · {project.date.slice(0, 4)}
         </span>
         <span className="font-display text-xl font-medium text-ink sm:text-2xl">
-          {project.title}
+          {copy.title}
         </span>
       </div>
 
@@ -131,9 +153,20 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
   );
 }
 
-function Lightbox({ project, onClose }: { project: Project | null; onClose: () => void }) {
+function Lightbox({
+  project,
+  t,
+  locale,
+  onClose,
+}: {
+  project: Project | null;
+  t: Dictionary;
+  locale: Locale;
+  onClose: () => void;
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const copy = project ? t.work.projects[project.slug] : null;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -154,7 +187,7 @@ function Lightbox({ project, onClose }: { project: Project | null; onClose: () =
       }}
       className="m-auto max-h-[90vh] w-[min(90vw,64rem)] rounded-md bg-surface-1 p-0 text-ink backdrop:bg-bg/85 backdrop:backdrop-blur-sm"
     >
-      {project && (
+      {project && copy && (
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -167,13 +200,13 @@ function Lightbox({ project, onClose }: { project: Project | null; onClose: () =
                 controls
                 autoPlay
                 playsInline
-                poster={project.image}
+                poster={project.image.src}
                 className="h-full w-full object-cover"
               />
             ) : (
               <Image
                 src={project.image}
-                alt={project.imageAlt}
+                alt={copy.imageAlt}
                 fill
                 sizes="90vw"
                 className="object-cover"
@@ -183,24 +216,48 @@ function Lightbox({ project, onClose }: { project: Project | null; onClose: () =
           <div className="flex flex-col gap-3 p-6 sm:p-8">
             <div className="flex items-center justify-between gap-4">
               <span className="font-sans text-xs font-medium tracking-[0.08em] text-primary uppercase">
-                {project.category} · {project.year}
+                {t.work.categories[project.category]} · {formatProjectDate(project.date, locale)}
               </span>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close project details"
+                aria-label={t.work.closeAria}
                 className="flex h-9 w-9 items-center justify-center rounded-full text-ink/70 transition-colors duration-200 hover:text-ink"
               >
                 <CloseIcon />
               </button>
             </div>
             <h3 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
-              {project.title}
+              {copy.title}
             </h3>
-            <p className="text-sm text-muted">{project.client}</p>
-            <p className="max-w-[65ch] text-base leading-relaxed text-ink/80">
-              {project.summary}
-            </p>
+            <p className="max-w-[65ch] text-base leading-relaxed text-ink/80">{copy.summary}</p>
+
+            <dl className="mt-1 flex flex-col gap-1 text-sm text-muted">
+              {project.credits.productionHouse && (
+                <div className="flex gap-1.5">
+                  <dt>{t.work.creditLabels.productionHouse}:</dt>
+                  <dd className="text-ink/80">{project.credits.productionHouse}</dd>
+                </div>
+              )}
+              {project.credits.director && (
+                <div className="flex gap-1.5">
+                  <dt>{t.work.creditLabels.director}:</dt>
+                  <dd className="text-ink/80">{project.credits.director}</dd>
+                </div>
+              )}
+              {project.credits.producer && (
+                <div className="flex gap-1.5">
+                  <dt>{t.work.creditLabels.producer}:</dt>
+                  <dd className="text-ink/80">{project.credits.producer}</dd>
+                </div>
+              )}
+              {project.credits.dop && (
+                <div className="flex gap-1.5">
+                  <dt>{t.work.creditLabels.dop}:</dt>
+                  <dd className="text-ink/80">{project.credits.dop}</dd>
+                </div>
+              )}
+            </dl>
           </div>
         </motion.div>
       )}

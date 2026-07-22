@@ -1,9 +1,6 @@
 export const site = {
   name: "RulerMaker Pictures",
   shortName: "RulerMaker",
-  tagline: "Commercials, films, and music videos that don't look like everyone else's.",
-  description:
-    "A Hanoi-based production house specializing in TV commercials, films, and music videos. We bring creative, professional, and distinctive ideas to life through high-quality visual storytelling.",
   address: {
     line1: "79 Ngọc Hồi Street",
     line2: "Hoàng Liệt Ward, Hanoi, Vietnam",
@@ -20,13 +17,14 @@ export const site = {
     facebook: "https://www.facebook.com/rulemakerpicturesvn",
     vimeo: "https://vimeo.com/user84304868",
     zalo: "https://zalo.me/0912171096",
+    messenger: "https://m.me/926351967226686",
   },
 } as const;
 
 export const navLinks = [
-  { label: "About us", href: "#about" },
-  { label: "Our Services", href: "#services" },
-  { label: "Our project", href: "#work" },
-  { label: "Partners", href: "#partners" },
-  { label: "Contact", href: "#contact" },
-] as const;
+  { key: "about", href: "#about" },
+  { key: "services", href: "#services" },
+  { key: "work", href: "#work" },
+  { key: "partners", href: "#partners" },
+  { key: "contact", href: "#contact" },
+] as const satisfies ReadonlyArray<{ key: import("@/i18n/types").NavKey; href: string }>;

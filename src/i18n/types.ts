@@ -1,0 +1,110 @@
+export type Locale = "en" | "vi";
+
+export type NavKey = "about" | "services" | "work" | "partners" | "contact";
+
+export type ServiceCode = "TVC" | "Film" | "MV";
+
+export type ProjectCategory = "TVC" | "Film" | "Music Video";
+
+export type ProjectSlug =
+  | "sun-phuquoc-airways-tvc"
+  | "bao-tin-minh-chau-tet-tvc"
+  | "sealoyalty-tvc"
+  | "gai-same-old-story-mv"
+  | "seabank-ket-noi-gia-tri-tvc"
+  | "the-cassette-tua-dem-nay-mv";
+
+export type ProjectTypeId = "TV Commercial" | "Film" | "Music Video" | "Other";
+
+export type Dictionary = {
+  common: {
+    openMenu: string;
+    closeMenu: string;
+    startProject: string;
+  };
+  nav: Record<NavKey, string>;
+  hero: {
+    eyebrow: string;
+    headline: string;
+    description: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
+    scroll: string;
+    scrollAria: string;
+  };
+  about: {
+    heading: string;
+    paragraph1: string;
+    paragraph2Lead: string;
+    paragraph2Highlight: string;
+  };
+  services: {
+    heading: string;
+    ctaLabel: string;
+    items: Record<ServiceCode, { name: string; description: string }>;
+  };
+  process: {
+    heading: string;
+    steps: Array<{ number: string; name: string; description: string }>;
+  };
+  work: {
+    heading: string;
+    filterAll: string;
+    filterAriaLabel: string;
+    categories: Record<ProjectCategory, string>;
+    emptyMessage: string;
+    closeAria: string;
+    creditLabels: {
+      productionHouse: string;
+      director: string;
+      producer: string;
+      dop: string;
+    };
+    projects: Record<ProjectSlug, { title: string; summary: string; imageAlt: string }>;
+  };
+  partners: {
+    heading: string;
+  };
+  contact: {
+    heading: string;
+    intro: string;
+    photoAlt: string;
+    mapTitle: string;
+    labels: {
+      name: string;
+      email: string;
+      phone: string;
+      projectType: string;
+      message: string;
+    };
+    placeholders: {
+      name: string;
+      email: string;
+      phone: string;
+      message: string;
+    };
+    projectTypeLabels: Record<ProjectTypeId, string>;
+    submit: string;
+    statusOpening: string;
+    statusSubmitted: string;
+    emailFields: {
+      name: string;
+      email: string;
+      phone: string;
+      projectType: string;
+    };
+  };
+  footer: {
+    tagline: string;
+    navigate: string;
+    contact: string;
+    studio: string;
+    rightsReserved: string;
+    socialAria: {
+      facebook: string;
+      instagram: string;
+      zalo: string;
+      vimeo: string;
+    };
+  };
+};

@@ -2,46 +2,25 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { Reveal } from "@/components/Reveal";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 
-const steps = [
-  {
-    number: "01",
-    name: "Concept",
-    description: "Brief, references, and a locked treatment before a single frame is shot.",
-  },
-  {
-    number: "02",
-    name: "Production",
-    description: "One crew, on set or on location, running the treatment day-of.",
-  },
-  {
-    number: "03",
-    name: "Post",
-    description: "Edit, grade, sound, and a director's pass before anything ships.",
-  },
-  {
-    number: "04",
-    name: "Delivery",
-    description: "Every cut and codec your platform needs, on the date you were promised.",
-  },
-];
-
 export function Process() {
   const prefersReducedMotion = useReducedMotion();
+  const { t } = useLanguage();
 
   return (
     <section className="border-t border-ink/10 bg-surface-1 py-24 sm:py-32">
       <div className="mx-auto max-w-[90rem] px-6 sm:px-10">
         <Reveal variant="blur">
           <h2 className="max-w-xl font-display text-[2.8125rem] font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-[3.375rem]">
-            How a project moves.
+            {t.process.heading}
           </h2>
         </Reveal>
 
         <ol className="mt-16 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {steps.map((step, i) => (
+          {t.process.steps.map((step, i) => (
             <Reveal key={step.number} as="li" delay={i * 0.1} y={20} className="relative pt-6">
               <div className="absolute left-0 top-0 h-px w-full bg-ink/10" aria-hidden="true" />
               <motion.div

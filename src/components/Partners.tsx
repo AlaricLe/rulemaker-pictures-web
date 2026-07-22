@@ -1,9 +1,14 @@
+"use client";
+
 import Image from "next/image";
 import { partners } from "@/data/partners";
 import { Reveal } from "@/components/Reveal";
+import { useLanguage } from "@/i18n/LanguageProvider";
 import wallTexture from "@/assets/textures/wall-texture.png";
 
 export function Partners() {
+  const { t } = useLanguage();
+
   return (
     <section id="partners" className="relative border-t border-ink/10 py-24 sm:py-32">
       <div className="absolute inset-0">
@@ -14,7 +19,7 @@ export function Partners() {
       <div className="relative mx-auto max-w-[90rem] px-6 sm:px-10">
         <Reveal variant="blur">
           <h2 className="max-w-xl font-display text-[2.8125rem] font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-[3.375rem]">
-            Our Partner
+            {t.partners.heading}
           </h2>
         </Reveal>
 

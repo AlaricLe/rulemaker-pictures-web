@@ -5,11 +5,13 @@ import Image from "next/image";
 import { site } from "@/data/site";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
+import { useLanguage } from "@/i18n/LanguageProvider";
 import contactPhoto from "@/assets/brand/contact-photo.png";
 
 const projectTypes = ["TV Commercial", "Film", "Music Video", "Other"] as const;
 
 export function Contact() {
+  const { t } = useLanguage();
   const [projectType, setProjectType] = useState<(typeof projectTypes)[number]>(
     projectTypes[0],
   );
@@ -25,10 +27,10 @@ export function Contact() {
 
     const subject = `New inquiry: ${projectType} — ${name}`;
     const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Phone: ${phone}`,
-      `Project type: ${projectType}`,
+      `${t.contact.emailFields.name}: ${name}`,
+      `${t.contact.emailFields.email}: ${email}`,
+      `${t.contact.emailFields.phone}: ${phone}`,
+      `${t.contact.emailFields.projectType}: ${projectType}`,
       "",
       message,
     ].join("\n");
@@ -48,7 +50,7 @@ export function Contact() {
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm">
             <Image
               src={contactPhoto}
-              alt="Behind the scenes on a RulerMaker Pictures production set."
+              alt={t.contact.photoAlt}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
@@ -57,7 +59,7 @@ export function Contact() {
 
           <div className="mt-6 overflow-hidden rounded-sm border border-ink/10">
             <iframe
-              title="Map to RulerMaker Pictures studio"
+              title={t.contact.mapTitle}
               src={`https://www.google.com/maps?q=${encodeURIComponent(
                 site.address.mapQuery,
               )}&output=embed`}
@@ -70,17 +72,16 @@ export function Contact() {
 
         <Reveal delay={0.1}>
           <h2 className="max-w-md font-display text-[2.8125rem] font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-[3.375rem]">
-            Get in touch.
+            {t.contact.heading}
           </h2>
           <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-ink/70">
-            Tell us what you&rsquo;re making. We&rsquo;ll reply from Hanoi,
-            usually within a day.
+            {t.contact.intro}
           </p>
 
           <form onSubmit={handleSubmit} className="mt-10 flex flex-col gap-6">
             <div className="flex flex-col gap-2">
               <label htmlFor="name" className="text-sm text-ink/80">
-                Your name
+                {t.contact.labels.name}
               </label>
               <input
                 id="name"
@@ -89,13 +90,13 @@ export function Contact() {
                 required
                 autoComplete="name"
                 className="min-h-11 border-b border-ink/25 bg-transparent py-2 text-base text-ink outline-none transition-colors duration-200 placeholder:text-muted focus:border-primary"
-                placeholder="Nguyễn Văn A"
+                placeholder={t.contact.placeholders.name}
               />
             </div>
 
             <div className="flex flex-col gap-2">
               <label htmlFor="email" className="text-sm text-ink/80">
-                Email address
+                {t.contact.labels.email}
               </label>
               <input
                 id="email"
@@ -104,13 +105,13 @@ export function Contact() {
                 required
                 autoComplete="email"
                 className="min-h-11 border-b border-ink/25 bg-transparent py-2 text-base text-ink outline-none transition-colors duration-200 placeholder:text-muted focus:border-primary"
-                placeholder="you@brand.com"
+                placeholder={t.contact.placeholders.email}
               />
             </div>
 
             <div className="flex flex-col gap-2">
               <label htmlFor="phone" className="text-sm text-ink/80">
-                Phone number
+                {t.contact.labels.phone}
               </label>
               <input
                 id="phone"
@@ -118,12 +119,12 @@ export function Contact() {
                 type="tel"
                 autoComplete="tel"
                 className="min-h-11 border-b border-ink/25 bg-transparent py-2 text-base text-ink outline-none transition-colors duration-200 placeholder:text-muted focus:border-primary"
-                placeholder="+84 9xx xxx xxx"
+                placeholder={t.contact.placeholders.phone}
               />
             </div>
 
             <fieldset className="flex flex-col gap-2">
-              <legend className="text-sm text-ink/80">Project type</legend>
+              <legend className="text-sm text-ink/80">{t.contact.labels.projectType}</legend>
               <div className="flex flex-wrap gap-2">
                 {projectTypes.map((type) => (
                   <button
@@ -137,7 +138,7 @@ export function Contact() {
                         : "border-ink/25 text-ink/70 hover:border-ink/60"
                     }`}
                   >
-                    {type}
+                    {t.contact.projectTypeLabels[type]}
                   </button>
                 ))}
               </div>
@@ -145,7 +146,7 @@ export function Contact() {
 
             <div className="flex flex-col gap-2">
               <label htmlFor="message" className="text-sm text-ink/80">
-                Project details
+                {t.contact.labels.message}
               </label>
               <textarea
                 id="message"
@@ -153,18 +154,18 @@ export function Contact() {
                 required
                 rows={4}
                 className="border-b border-ink/25 bg-transparent py-2 text-base text-ink outline-none transition-colors duration-200 placeholder:text-muted focus:border-primary"
-                placeholder="Timeline, budget range, references — whatever helps us understand the project."
+                placeholder={t.contact.placeholders.message}
               />
             </div>
 
             <Button type="submit" variant="primary" className="mt-2 self-start uppercase">
-              Submit
+              {t.contact.submit}
             </Button>
 
             <p role="status" className="text-sm text-muted">
               {submitted
-                ? "Opening your email client with the details filled in — send when ready."
-                : `Opens your email client, addressed to ${site.contact.email}.`}
+                ? t.contact.statusOpening
+                : `${t.contact.statusSubmitted} ${site.contact.email}.`}
             </p>
           </form>
         </Reveal>

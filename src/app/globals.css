@@ -10,9 +10,9 @@
   --color-muted: #99b0b8;
 
   /* Signal Yellow — the one accent, used rarely (The Rarity Rule) */
-  --color-primary: #f2b705;
-  --color-primary-hover: #ffc933;
-  --color-primary-active: #d9a100;
+  --color-primary: #fce205;
+  --color-primary-hover: #fdea33;
+  --color-primary-active: #d9c400;
   --color-on-primary: #0c1011;
 
   /* Motion */
@@ -40,7 +40,7 @@
   --color-primary-active: var(--color-primary-active);
   --color-on-primary: var(--color-on-primary);
 
-  --font-display: var(--font-bodoni-moda), Georgia, serif;
+  --font-display: var(--font-playfair-display), Georgia, serif;
   --font-sans: var(--font-be-vietnam-pro), -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -110,6 +110,36 @@ body {
 
 .animate-ping-slow {
   animation: ping-slow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.animate-blink {
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes cta-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(252, 226, 5, 0.35);
+  }
+  50% {
+    transform: scale(1.035);
+    box-shadow: 0 0 18px 4px rgba(252, 226, 5, 0.3);
+  }
+}
+
+.animate-cta-pulse {
+  animation: cta-pulse 2.4s ease-in-out infinite;
 }
 
 @keyframes scroll-cue {

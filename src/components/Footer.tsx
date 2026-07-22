@@ -1,60 +1,67 @@
+"use client";
+
 import Image from "next/image";
 import { navLinks, site } from "@/data/site";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useLanguage } from "@/i18n/LanguageProvider";
 import logo from "@/assets/brand/logo-transparent.png";
 
 export function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="border-t border-ink/10 bg-bg">
       <div className="mx-auto flex max-w-[90rem] flex-col gap-12 px-6 py-16 sm:px-10 md:flex-row md:justify-between">
         <div className="max-w-sm">
           <Image src={logo} alt={site.shortName} className="h-16 w-auto" />
           <p className="mt-4 max-w-[38ch] text-sm leading-relaxed text-muted">
-            {site.tagline}
+            {t.footer.tagline}
           </p>
           <div className="mt-6 flex items-center gap-4">
-            <a
-              href={site.socials.instagram}
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label="RulerMaker Pictures on Instagram"
-              className="text-ink/70 transition-colors duration-200 hover:text-primary"
-            >
-              <InstagramIcon />
-            </a>
             <a
               href={site.socials.facebook}
               target="_blank"
               rel="noreferrer noopener"
-              aria-label="RulerMaker Pictures on Facebook"
+              aria-label={t.footer.socialAria.facebook}
               className="text-ink/70 transition-colors duration-200 hover:text-primary"
             >
               <FacebookIcon />
             </a>
             <a
-              href={site.socials.vimeo}
+              href={site.socials.instagram}
               target="_blank"
               rel="noreferrer noopener"
-              aria-label="RulerMaker Pictures on Vimeo"
+              aria-label={t.footer.socialAria.instagram}
               className="text-ink/70 transition-colors duration-200 hover:text-primary"
             >
-              <VimeoIcon />
+              <InstagramIcon />
             </a>
             <a
               href={site.socials.zalo}
               target="_blank"
               rel="noreferrer noopener"
-              aria-label="RulerMaker Pictures on Zalo"
+              aria-label={t.footer.socialAria.zalo}
               className="text-ink/70 transition-colors duration-200 hover:text-primary"
             >
               <ZaloIcon />
             </a>
+            <a
+              href={site.socials.vimeo}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={t.footer.socialAria.vimeo}
+              className="text-ink/70 transition-colors duration-200 hover:text-primary"
+            >
+              <VimeoIcon />
+            </a>
           </div>
+          <LanguageSwitcher className="mt-6" />
         </div>
 
         <div className="grid grid-cols-2 gap-12 sm:grid-cols-3">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.08em] text-muted">
-              Navigate
+              {t.footer.navigate}
             </p>
             <ul className="mt-4 space-y-2">
               {navLinks.map((link) => (
@@ -63,7 +70,7 @@ export function Footer() {
                     href={link.href}
                     className="text-sm text-ink/80 transition-colors duration-200 hover:text-ink"
                   >
-                    {link.label}
+                    {t.nav[link.key]}
                   </a>
                 </li>
               ))}
@@ -72,7 +79,7 @@ export function Footer() {
 
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.08em] text-muted">
-              Contact
+              {t.footer.contact}
             </p>
             <ul className="mt-4 space-y-2 text-sm text-ink/80">
               <li>
@@ -96,7 +103,7 @@ export function Footer() {
 
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.08em] text-muted">
-              Studio
+              {t.footer.studio}
             </p>
             <p className="mt-4 text-sm leading-relaxed text-ink/80">
               {site.address.line1}
@@ -109,7 +116,7 @@ export function Footer() {
 
       <div className="border-t border-ink/10 px-6 py-6 sm:px-10">
         <p className="text-xs text-muted">
-          © {new Date().getFullYear()} {site.name}. All rights reserved.
+          © {new Date().getFullYear()} {site.name}. {t.footer.rightsReserved}
         </p>
       </div>
     </footer>

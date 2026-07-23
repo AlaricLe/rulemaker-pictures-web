@@ -169,7 +169,7 @@ function Lightbox({
       onClick={(e) => {
         if (e.target === dialogRef.current) onClose();
       }}
-      className="m-auto max-h-[90vh] w-[min(90vw,64rem)] rounded-md bg-surface-1 p-0 text-ink backdrop:bg-bg/85 backdrop:backdrop-blur-sm"
+      className="m-auto max-h-[90vh] w-[min(90vw,64rem)] overflow-hidden rounded-md bg-surface-1 p-0 text-ink backdrop:bg-bg/85 backdrop:backdrop-blur-sm"
     >
       {project && copy && (
         <motion.div
@@ -177,14 +177,14 @@ function Lightbox({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: easeOutQuart }}
         >
-          <div className="relative aspect-video w-full">
+          <div className="relative aspect-video w-full overflow-hidden">
             {project.video ? (
               <iframe
                 src={project.video}
                 allow="autoplay; fullscreen"
                 allowFullScreen
                 title={copy.title}
-                className="h-full w-full border-0"
+                className="absolute inset-0 h-full w-full border-0"
               />
             ) : (
               <Image

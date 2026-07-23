@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-23T00:00:00Z",
+  "title": "Design System: Rulemaker Pictures",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Signal Yellow",
+        "canonical": "#fce205",
+        "tonalRamp": ["#4c4401", "#8d7e02", "#cab502", "#fce30d", "#fdea4a", "#fef186", "#fef8c3", "#fffce6"]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Signal Yellow — Hover",
+        "canonical": "#fdea33"
+      },
+      "primary-active": {
+        "role": "primary",
+        "displayName": "Signal Yellow — Active",
+        "canonical": "#d9c400"
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Deep Teal Black",
+        "canonical": "#0c1011",
+        "tonalRamp": ["#202a2d", "#3b4f54", "#547178", "#6f919a", "#93adb3", "#b7c8cc", "#dbe4e6", "#f0f4f4"]
+      },
+      "surface-1": {
+        "role": "neutral",
+        "displayName": "Raised Teal",
+        "canonical": "#1e292a",
+        "tonalRamp": ["#202c2d", "#3c5153", "#557477", "#709699", "#94b0b3", "#b8cacc", "#dbe5e6", "#f0f4f4"]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Mid Teal",
+        "canonical": "#3d5154",
+        "tonalRamp": ["#202b2c", "#3c5053", "#567276", "#719398", "#95aeb2", "#b8c9cc", "#dce4e5", "#f0f4f4"]
+      },
+      "surface-3": {
+        "role": "neutral",
+        "displayName": "Bright Teal",
+        "canonical": "#557072",
+        "tonalRamp": ["#212b2c", "#3d5052", "#577375", "#739496", "#96afb1", "#b9c9cb", "#dce4e5", "#f0f4f4"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Paper Ice",
+        "canonical": "#def1ff"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Teal-Gray",
+        "canonical": "#99b0b8",
+        "tonalRamp": ["#1f2a2d", "#3b4e54", "#546f78", "#6f8f9b", "#93abb4", "#b7c7cd", "#dbe3e6", "#f0f3f5"]
+      },
+      "on-primary": {
+        "role": "neutral",
+        "displayName": "On-Primary (reuses Deep Teal Black)",
+        "canonical": "#0c1011"
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only — the one full-pause title-card moment per page." },
+      "headline": { "displayName": "Headline", "purpose": "Section headers: Our Services, Our Projects, Get in touch, etc." },
+      "title": { "displayName": "Title", "purpose": "Service names, project-card titles, process-step names." },
+      "body": { "displayName": "Body", "purpose": "Descriptive copy, form labels, credits." },
+      "label": { "displayName": "Label", "purpose": "Metadata: hero eyebrow, project category + year, footer column headers." }
+    },
+    "shadows": [
+      { "name": "signal-glow", "value": "0 0 18px 4px rgba(252, 226, 5, 0.3)", "purpose": "Hero primary CTA pulse (animate-cta-pulse) — a live, breathing accent, not a static elevation cue." }
+    ],
+    "motion": [
+      { "name": "ease-out-quart", "value": "cubic-bezier(0.25, 1, 0.5, 1)", "purpose": "Default easing for reveals, hovers, and state transitions." },
+      { "name": "ease-out-quint", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Slightly softer exit easing." },
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Used for the Process section's progress-rule fill." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main CTA — contact/call/email, form submit.",
+      "html": "<button class=\"ds-btn-primary\">Start a project</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 12px 24px; border: none; border-radius: 2px; background: #fce205; color: #0c1011; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; transition: background-color 0.2s cubic-bezier(0.25,1,0.5,1); } .ds-btn-primary:hover { background: #fdea33; } .ds-btn-primary:active { background: #d9c400; } .ds-btn-primary:focus-visible { outline: 2px solid #fdea33; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary CTA — e.g. hero's 'watch the work' action.",
+      "html": "<button class=\"ds-btn-ghost\">See our work</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 12px 24px; border-radius: 2px; background: transparent; color: #def1ff; border: 1px solid rgba(222,241,255,0.25); font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 500; transition: border-color 0.2s cubic-bezier(0.25,1,0.5,1); } .ds-btn-ghost:hover { border-color: rgba(222,241,255,0.6); } .ds-btn-ghost:focus-visible { outline: 2px solid rgba(222,241,255,0.6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter Pill",
+      "kind": "chip",
+      "refersTo": "filter-pill",
+      "description": "Toggle used in the Contact form's project-type picker.",
+      "html": "<button class=\"ds-pill ds-pill--active\">TV Commercial</button>",
+      "css": ".ds-pill { min-height: 44px; padding: 0 16px; border-radius: 9999px; border: 1px solid rgba(222,241,255,0.25); background: transparent; color: rgba(222,241,255,0.7); font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; transition: border-color 0.2s, color 0.2s; } .ds-pill:hover { border-color: rgba(222,241,255,0.6); } .ds-pill--active { border-color: #fce205; background: #fce205; color: #0c1011; }"
+    },
+    {
+      "name": "Portfolio Card",
+      "kind": "card",
+      "refersTo": null,
+      "description": "Work grid card — image with a hover scrim carrying category/title, no shadow.",
+      "html": "<button class=\"ds-card\"><img class=\"ds-card__img\" src=\"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80\" alt=\"\" /><div class=\"ds-card__scrim\"></div><div class=\"ds-card__meta\"><span class=\"ds-card__label\">TVC · 2026</span><span class=\"ds-card__title\">Project Title</span></div></button>",
+      "css": ".ds-card { position: relative; display: block; width: 100%; height: 256px; overflow: hidden; border-radius: 2px; border: none; padding: 0; cursor: pointer; } .ds-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.25,1,0.5,1); } .ds-card:hover .ds-card__img { transform: scale(1.05); } .ds-card__scrim { position: absolute; inset: 0; background: linear-gradient(to top, #0c1011, rgba(12,16,17,0.1), transparent); opacity: 0.8; transition: opacity 0.3s; } .ds-card:hover .ds-card__scrim { opacity: 0.95; } .ds-card__meta { position: absolute; inset-inline: 0; bottom: 0; display: flex; flex-direction: column; gap: 4px; padding: 20px; text-align: left; } .ds-card__label { font-family: 'Be Vietnam Pro', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #fce205; opacity: 0; transition: opacity 0.3s; } .ds-card:hover .ds-card__label { opacity: 1; } .ds-card__title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 500; color: #def1ff; }"
+    },
+    {
+      "name": "Underline Input",
+      "kind": "input",
+      "refersTo": null,
+      "description": "Unboxed contact-form field — bottom rule only, no border box.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Nguyễn Văn A\" />",
+      "css": ".ds-input { min-height: 44px; width: 100%; padding: 8px 0; background: transparent; border: none; border-bottom: 1px solid rgba(222,241,255,0.25); color: #def1ff; font-family: 'Be Vietnam Pro', sans-serif; font-size: 16px; outline: none; transition: border-color 0.2s; } .ds-input::placeholder { color: #99b0b8; } .ds-input:focus { border-bottom-color: #fce205; }"
+    },
+    {
+      "name": "Primary Nav",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Header navigation — transparent over the hero, translucent + blurred once scrolled.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav__link\" href=\"#about\">About us</a><a class=\"ds-nav__link\" href=\"#services\">Our Services</a><a class=\"ds-nav__link\" href=\"#work\">Our project</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 40px; } .ds-nav__link { font-family: 'Be Vietnam Pro', sans-serif; font-size: 16px; color: rgba(222,241,255,0.8); text-decoration: none; transition: color 0.2s; } .ds-nav__link:hover { color: #def1ff; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Tally Light",
+    "overview": "The set is dark, quiet, professional — until the signal light comes on. Rulemaker Pictures' visual system is a near-black cinematic base that stays out of the way, with a single accent color reserved for the moments that matter: the primary CTA, a hover state, the signal that says we're rolling. This is a restrained strategy, not a drenched one — the accent earns attention by its rarity, the same way a tally light means nothing until it's lit. 2026-07 rebrand: per the client's exact palette, the base shifted from chroma-0 black to a teal-tinted near-black, and the signal shifted from crimson to signal yellow — the metaphor and the rarity discipline carried through unchanged; only the hue did not. Serif display type carries the editorial, prestige-film register of the headlines; a clean sans handles body copy so the craft reads as considered, not decorative. Motion is choreographed, not decorative flourish: scroll-driven reveals, a pulsing CTA, and a blinking 'recording' cue in the hero that make the page feel like it's live, not a static brochure. This system explicitly rejects the generic stock-footage corporate production-house look, and rejects reading as a generic AI-templated landing page — no cream/sand backgrounds, no gradient text, no uppercase eyebrow above every section, no identical icon-card grids.",
+    "keyCharacteristics": [
+      "Teal-tinted near-black cinematic base; the surface stays out of the way so the work and the yellow accent carry the page.",
+      "One accent color, deployed rarely and deliberately — never decorative, always a signal.",
+      "Serif display headlines against clean sans body copy: editorial weight without ornamentation.",
+      "Choreographed motion (scroll reveals, a live 'recording' cue, a pulsing CTA) — motion as craft, not decoration."
+    ],
+    "rules": [
+      { "name": "The Tally Light Rule", "body": "The base stays a near-black, teal-tinted neutral scale so Signal Yellow is the only saturated color on the page; it never has to compete with a second hue.", "section": "colors" },
+      { "name": "The Rarity Rule", "body": "Signal Yellow should never exceed roughly 10% of any given screen. If it's on more than the CTA, one hover/active state, and one accent detail per section, pull it back.", "section": "colors" },
+      { "name": "The Title Card Rule", "body": "Display type is reserved for the hero headline alone — even section headers use the (larger, but not-quite-Display) Headline role, so the hero's single 'pause' moment stays singular.", "section": "typography" },
+      { "name": "The Signal Elevation Rule", "body": "Elevation changes happen in response to interaction (hover scale on portfolio cards, the CTA's pulse) or as a structural tier (Raised Teal sections), never as decoration on a static element.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep Signal Yellow rare and deliberate — CTA, one hover/active state, one signal moment per section (The Rarity Rule).",
+      "Do let the teal-tinted near-black base carry the page; introduce depth through the Raised Teal (surface-1) tier and motion, not through a second accent color.",
+      "Do reserve Display serif type for the hero headline only (The Title Card Rule); section headers use the (larger) Headline role instead.",
+      "Do build motion as choreography that supports the video-first portfolio (scroll reveals, hover-to-scale cards, the pulsing CTA), always with a prefers-reduced-motion alternative — every animate-* keyframe in globals.css has one.",
+      "Do keep form fields unboxed (bottom-rule only) rather than defaulting to bordered input boxes."
+    ],
+    "donts": [
+      "Don't build a generic stock-footage corporate production/agency site — no default blue-gradient corporate template feel.",
+      "Don't let this read as a generic AI-templated landing page: no cream/sand background, no gradient text, no tiny uppercase eyebrow above every section, no identical icon-card grid repeated across Services/Process/About.",
+      "Don't use Signal Yellow as a general accent color (links, borders, decorative dividers everywhere) — it loses its meaning as a signal the moment it's common.",
+      "Don't add a colored border-left/border-right stripe as a card accent, or gradient-clipped text for emphasis — use weight, size, or the Signal Yellow signal instead.",
+      "Don't add a drop-shadow to cards or panels to fake elevation — this system conveys depth through the Raised Teal tier and motion, not shadow (The Signal Elevation Rule)."
+    ]
+  }
+}

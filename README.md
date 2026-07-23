@@ -25,8 +25,16 @@ npm start
 
 ## Notes
 
-- Portfolio entries in `src/data/projects.ts` are placeholders (verified
-  stock photography) — swap in real case studies and reel footage as they
-  become available.
-- Colors are defined in OKLCH in `src/app/globals.css`; see `DESIGN.md` for
-  the palette rationale (the "Tally Light" system).
+- Portfolio entries in `src/data/projects.ts` are real client work (per the
+  2026-07 feedback packet), newest-first — the array order is manual, there
+  is no runtime sort. Use the `add-project` skill
+  (`.claude/skills/add-project/`) when adding a new one; it's a five-file
+  change (asset, `ProjectSlug` type, data entry, EN copy, VI copy).
+- Colors are hex values in `src/app/globals.css` (client-specified
+  teal-tinted dark neutrals + signal-yellow accent, 2026-07 rebrand); see
+  `DESIGN.md` for the palette rationale (the "Tally Light" system) — note
+  `DESIGN.md` predates the rebrand and needs a `/impeccable document`
+  re-sync.
+- The site is bilingual (English/Vietnamese) via `src/i18n/` — copy lives in
+  `en.ts`/`vi.ts` against a shared `Dictionary` type, not hardcoded in
+  components.

@@ -24,13 +24,16 @@ export const vi: Dictionary = {
     scrollAria: "Cuộn xuống phần dự án nổi bật",
   },
   about: {
-    heading: "Đặt trụ sở tại Hà Nội. Sinh ra để không giống ai.",
+    heading: "RULEMAKER PICTURES",
     paragraph1:
       "Rulemaker Pictures bắt đầu từ một sự trăn trở: Thị trường đang có quá nhiều ấn phẩm truyền thông mang cảm giác rập khuôn và “đại trà”. Rulemaker ở đây để chấm dứt điều này và tạo nên những khung hình mang đậm dấu ấn riêng biệt của bạn.",
     paragraph2Lead:
       "Với chúng tôi, dù là một chiến dịch quy mô lớn hay một cảnh quay đơn giản, mọi dự án đều phải vượt qua cùng một quy chuẩn khắt khe đến từ đội ngũ của chúng tôi.",
     paragraph2Highlight:
       "Cùng với sự chuyên nghiệp, chúng tôi tự tin để bạn an tâm giao phó dự án, và đủ khác biệt để người xem có thể ghi nhớ.",
+    founderAlt: "Nhà sáng lập Rulemaker Pictures trên trường quay",
+    founderName: "Nguyễn Xuân Minh",
+    founderRole: "Đạo diễn & Nhà sáng lập Rulemaker",
   },
   services: {
     heading: "Dịch vụ của chúng tôi",
@@ -83,7 +86,7 @@ export const vi: Dictionary = {
     ],
   },
   work: {
-    heading: "Dự án tiêu biểu.",
+    heading: "Dự án của chúng tôi",
     filterAll: "Tất cả",
     filterAriaLabel: "Lọc theo danh mục",
     categories: {
@@ -138,8 +141,8 @@ export const vi: Dictionary = {
   contact: {
     heading: "Liên hệ với chúng tôi.",
     intro: "Hãy cho chúng tôi biết bạn đang thực hiện điều gì. Chúng tôi sẽ phản hồi từ Hà Nội, thường trong vòng một ngày.",
-    photoAlt: "Hậu trường tại một trường quay của RulerMaker Pictures.",
-    mapTitle: "Bản đồ đến studio RulerMaker Pictures",
+    photoAlt: "Hậu trường tại một trường quay của Rulemaker Pictures.",
+    mapTitle: "Bản đồ đến studio Rulemaker Pictures",
     labels: {
       name: "Họ và tên",
       email: "Địa chỉ email",
@@ -176,10 +179,10 @@ export const vi: Dictionary = {
     studio: "Studio",
     rightsReserved: "Bảo lưu mọi quyền.",
     socialAria: {
-      facebook: "RulerMaker Pictures trên Facebook",
-      instagram: "RulerMaker Pictures trên Instagram",
-      zalo: "RulerMaker Pictures trên Zalo",
-      vimeo: "RulerMaker Pictures trên Vimeo",
+      facebook: "Rulemaker Pictures trên Facebook",
+      instagram: "Rulemaker Pictures trên Instagram",
+      zalo: "Rulemaker Pictures trên Zalo",
+      vimeo: "Rulemaker Pictures trên Vimeo",
     },
   },
 };

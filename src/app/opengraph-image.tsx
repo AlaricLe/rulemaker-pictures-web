@@ -32,7 +32,7 @@ export default function OpengraphImage() {
           </span>
         </div>
         <div style={{ display: "flex", fontSize: 72, fontWeight: 600, marginTop: 28, maxWidth: 920 }}>
-          RulerMaker Pictures
+          Rulemaker Pictures
         </div>
         <div style={{ display: "flex", fontSize: 30, marginTop: 20, maxWidth: 760, color: "#c9c9c9" }}>
           TV commercials, films, and music videos that don&apos;t look like everyone else&apos;s.

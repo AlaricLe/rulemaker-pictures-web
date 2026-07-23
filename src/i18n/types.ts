@@ -37,6 +37,9 @@ export type Dictionary = {
     paragraph1: string;
     paragraph2Lead: string;
     paragraph2Highlight: string;
+    founderAlt: string;
+    founderName: string;
+    founderRole: string;
   };
   services: {
     heading: string;

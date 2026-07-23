@@ -23,17 +23,27 @@ export type Project = {
   date: string;
   credits: ProjectCredits;
   image: StaticImageData;
-  /** Optional reel/clip URL — when set, the card previews it on hover and the lightbox plays it instead of the still. */
+  /**
+   * Optional showcase reel. Google Drive share links can't be used as a
+   * native <video> src (no direct stream, CORS/cookie restrictions), so
+   * these are Drive's `/preview` embed URL and rendered via <iframe> in the
+   * lightbox — see driveEmbedUrl() below. Card hover-preview is skipped for
+   * these (Drive's iframe embed doesn't support silent autoplay-on-hover).
+   */
   video?: string;
 };
+
+/** Converts a Google Drive "share" link into its embeddable `/preview` iframe URL. */
+function driveEmbedUrl(fileId: string) {
+  return `https://drive.google.com/file/d/${fileId}/preview`;
+}
 
 /**
  * Real client work, per the 2026-07 feedback packet (feedback.md) and the
  * thumbnail/video folder shared afterward, newest first as requested.
- * Source videos from that folder are not wired in yet (too large to commit
- * to the repo as static assets) — add `video` with a hosted URL once the
- * reels are uploaded somewhere servable. Translatable copy (title, summary,
- * imageAlt) lives in src/i18n/{en,vi}.ts under work.projects[slug].
+ * Showcase videos are hosted on Google Drive (client-provided share links,
+ * 2026-07-23) and embedded via driveEmbedUrl(). Translatable copy (title,
+ * summary, imageAlt) lives in src/i18n/{en,vi}.ts under work.projects[slug].
  */
 export const projects: Project[] = [
   {
@@ -47,6 +57,7 @@ export const projects: Project[] = [
       dop: "Dang Khoa",
     },
     image: sunPhuquocAirwaysThumb,
+    video: driveEmbedUrl("1NCArb7Joj38Pz1o76ZWlnuTAxHSYqsBo"),
   },
   {
     slug: "bao-tin-minh-chau-tet-tvc",
@@ -57,6 +68,7 @@ export const projects: Project[] = [
       producer: "Tu Uyen",
     },
     image: baoTinMinhChauTetThumb,
+    video: driveEmbedUrl("1FiC1f5OgNcDECGMetko1tmlbCZQKZb5Q"),
   },
   {
     slug: "sealoyalty-tvc",
@@ -67,6 +79,7 @@ export const projects: Project[] = [
       director: "Xuan Minh",
     },
     image: sealoyaltyThumb,
+    video: driveEmbedUrl("1YPkAc_jamAl0YpM4yEQ-Lm26b6XQNzXH"),
   },
   {
     slug: "gai-same-old-story-mv",
@@ -77,6 +90,7 @@ export const projects: Project[] = [
       director: "Xuan Minh",
     },
     image: gaiSameOldStoryThumb,
+    video: driveEmbedUrl("1gTaqnhaeCLv-9PaiOeCPkW6H705CpA6k"),
   },
   {
     slug: "seabank-ket-noi-gia-tri-tvc",
@@ -87,6 +101,7 @@ export const projects: Project[] = [
       director: "Xuan Minh",
     },
     image: seabankKetNoiGiaTriThumb,
+    video: driveEmbedUrl("1su_9k3iD651o4G4-uKaRMAR7JkPRtaY7"),
   },
   {
     slug: "the-cassette-tua-dem-nay-mv",
@@ -97,6 +112,7 @@ export const projects: Project[] = [
       producer: "Tu Anh",
     },
     image: theCassetteTuaDemNayThumb,
+    video: driveEmbedUrl("1Mm1E4pyle_gjd47AODlnRjzuWppawXVt"),
   },
 ];
 

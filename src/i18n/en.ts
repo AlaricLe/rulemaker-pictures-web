@@ -21,16 +21,19 @@ export const en: Dictionary = {
     ctaPrimary: "Contact us now",
     ctaSecondary: "Watch our projects",
     scroll: "Scroll",
-    scrollAria: "Scroll to selected work",
+    scrollAria: "Scroll to our projects",
   },
   about: {
-    heading: "Based in Hanoi. Built to not look like the shelf.",
+    heading: "RULEMAKER PICTURES",
     paragraph1:
-      "RulerMaker Pictures started with a simple frustration: too much commercial work in Vietnam looked like it came off the same shelf. We set out to make TV commercials, films, and music videos that a brand — or an artist — could actually claim as theirs.",
+      "Rulemaker Pictures started with a simple frustration: too much commercial work in Vietnam looked like it came off the same shelf. We set out to make TV commercials, films, and music videos that a brand — or an artist — could actually claim as theirs.",
     paragraph2Lead:
       "To us, whether it is a large-scale campaign or a simple shot, every project must pass through the exact same rigorous standard.",
     paragraph2Highlight:
       "Professional enough for you to confidently entrust us with your project; and distinct enough that viewers will remember it without even seeing the logo.",
+    founderAlt: "Founder of Rulemaker Pictures on set",
+    founderName: "Nguyen Xuan Minh",
+    founderRole: "Director & Founder of Rulemaker",
   },
   services: {
     heading: "Our Services",
@@ -79,7 +82,7 @@ export const en: Dictionary = {
     ],
   },
   work: {
-    heading: "Selected work.",
+    heading: "Our Projects",
     filterAll: "All",
     filterAriaLabel: "Filter by category",
     categories: {
@@ -134,8 +137,8 @@ export const en: Dictionary = {
   contact: {
     heading: "Get in touch.",
     intro: "Tell us what you’re making. We’ll reply from Hanoi, usually within a day.",
-    photoAlt: "Behind the scenes on a RulerMaker Pictures production set.",
-    mapTitle: "Map to RulerMaker Pictures studio",
+    photoAlt: "Behind the scenes on a Rulemaker Pictures production set.",
+    mapTitle: "Map to Rulemaker Pictures studio",
     labels: {
       name: "Your name",
       email: "Email address",
@@ -172,10 +175,10 @@ export const en: Dictionary = {
     studio: "Studio",
     rightsReserved: "All rights reserved.",
     socialAria: {
-      facebook: "RulerMaker Pictures on Facebook",
-      instagram: "RulerMaker Pictures on Instagram",
-      zalo: "RulerMaker Pictures on Zalo",
-      vimeo: "RulerMaker Pictures on Vimeo",
+      facebook: "Rulemaker Pictures on Facebook",
+      instagram: "Rulemaker Pictures on Instagram",
+      zalo: "Rulemaker Pictures on Zalo",
+      vimeo: "Rulemaker Pictures on Vimeo",
     },
   },
 };

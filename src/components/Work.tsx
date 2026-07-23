@@ -104,37 +104,21 @@ function ProjectCard({
   t: Dictionary;
   onOpen: () => void;
 }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
   const copy = t.work.projects[project.slug];
 
   return (
     <button
       type="button"
       onClick={onOpen}
-      onMouseEnter={() => videoRef.current?.play()}
-      onMouseLeave={() => videoRef.current?.pause()}
       className="group relative block h-64 w-full overflow-hidden rounded-sm text-left sm:h-full"
     >
-      {project.video ? (
-        <video
-          ref={videoRef}
-          src={project.video}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster={project.image.src}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
-        />
-      ) : (
-        <Image
-          src={project.image}
-          alt={copy.imageAlt}
-          fill
-          sizes="(max-width: 640px) 100vw, 50vw"
-          className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
-        />
-      )}
+      <Image
+        src={project.image}
+        alt={copy.imageAlt}
+        fill
+        sizes="(max-width: 640px) 100vw, 50vw"
+        className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
+      />
       <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/10 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-95" />
 
       <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-5">
@@ -195,13 +179,12 @@ function Lightbox({
         >
           <div className="relative aspect-video w-full">
             {project.video ? (
-              <video
+              <iframe
                 src={project.video}
-                controls
-                autoPlay
-                playsInline
-                poster={project.image.src}
-                className="h-full w-full object-cover"
+                allow="autoplay; fullscreen"
+                allowFullScreen
+                title={copy.title}
+                className="h-full w-full border-0"
               />
             ) : (
               <Image

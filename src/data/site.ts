@@ -1,6 +1,6 @@
 export const site = {
-  name: "RulerMaker Pictures",
-  shortName: "RulerMaker",
+  name: "Rulemaker Pictures",
+  shortName: "Rulemaker",
   address: {
     line1: "79 Ngọc Hồi Street",
     line2: "Hoàng Liệt Ward, Hanoi, Vietnam",

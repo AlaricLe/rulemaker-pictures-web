@@ -23,23 +23,23 @@ const siteUrl = "https://rulemakerpictures.vn";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "RulerMaker Pictures — Hanoi Production House",
-    template: "%s — RulerMaker Pictures",
+    default: "Rulemaker Pictures — Hanoi Production House",
+    template: "%s — Rulemaker Pictures",
   },
   description:
     "A Hanoi-based production house specializing in TV commercials, films, and music videos. We bring creative, professional, and distinctive ideas to life through high-quality visual storytelling.",
   openGraph: {
-    title: "RulerMaker Pictures — Hanoi Production House",
+    title: "Rulemaker Pictures — Hanoi Production House",
     description:
       "TV commercials, films, and music videos that don't look like everyone else's. Hanoi-based, professionally produced, distinctively told.",
     url: siteUrl,
-    siteName: "RulerMaker Pictures",
+    siteName: "Rulemaker Pictures",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "RulerMaker Pictures — Hanoi Production House",
+    title: "Rulemaker Pictures — Hanoi Production House",
     description:
       "TV commercials, films, and music videos that don't look like everyone else's.",
   },

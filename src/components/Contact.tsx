@@ -6,41 +6,62 @@ import { site } from "@/data/site";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { isValidEmail } from "@/lib/validation/contactForm";
 import contactPhoto from "@/assets/brand/contact-photo.png";
 
 const projectTypes = ["TV Commercial", "Film", "Music Video", "Other"] as const;
+
+type Status = "idle" | "submitting" | "success" | "error";
 
 export function Contact() {
   const { t } = useLanguage();
   const [projectType, setProjectType] = useState<(typeof projectTypes)[number]>(
     projectTypes[0],
   );
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const name = String(form.get("name") ?? "");
-    const email = String(form.get("email") ?? "");
-    const phone = String(form.get("phone") ?? "");
-    const message = String(form.get("message") ?? "");
+    if (status === "submitting") return;
 
-    const subject = `New inquiry: ${projectType} — ${name}`;
-    const body = [
-      `${t.contact.emailFields.name}: ${name}`,
-      `${t.contact.emailFields.email}: ${email}`,
-      `${t.contact.emailFields.phone}: ${phone}`,
-      `${t.contact.emailFields.projectType}: ${projectType}`,
-      "",
-      message,
-    ].join("\n");
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
 
-    const mailto = `mailto:${site.contact.email}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`;
+    if (!name || !email || !message) {
+      setStatus("error");
+      setErrorMessage(t.contact.statusError);
+      return;
+    }
+    if (!isValidEmail(email)) {
+      setStatus("error");
+      setErrorMessage(t.contact.errorInvalidEmail);
+      return;
+    }
 
-    window.location.href = mailto;
-    setSubmitted(true);
+    setStatus("submitting");
+    setErrorMessage(null);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, phone, projectType, message }),
+      });
+
+      if (!res.ok) throw new Error("request-failed");
+
+      setStatus("success");
+      form.reset();
+      setProjectType(projectTypes[0]);
+    } catch {
+      setStatus("error");
+      setErrorMessage(t.contact.statusError);
+    }
   };
 
   return (
@@ -158,14 +179,23 @@ export function Contact() {
               />
             </div>
 
-            <Button type="submit" variant="primary" className="mt-2 self-start uppercase">
-              {t.contact.submit}
+            <Button
+              type="submit"
+              variant="primary"
+              className="mt-2 self-start uppercase"
+              disabled={status === "submitting"}
+              aria-busy={status === "submitting"}
+            >
+              {status === "submitting" ? t.contact.submitting : t.contact.submit}
             </Button>
 
-            <p role="status" className="text-sm text-muted">
-              {submitted
-                ? t.contact.statusOpening
-                : `${t.contact.statusSubmitted} ${site.contact.email}.`}
+            <p role="status" aria-live="polite" className="text-sm text-muted">
+              {status === "submitting" && t.contact.submitting}
+              {status === "success" && t.contact.statusSuccess}
+              {status === "error" &&
+                (errorMessage === t.contact.statusError
+                  ? `${errorMessage} ${site.contact.email}`
+                  : errorMessage)}
             </p>
           </form>
         </Reveal>

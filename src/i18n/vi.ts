@@ -163,14 +163,10 @@ export const vi: Dictionary = {
       Other: "Khác",
     },
     submit: "Gửi",
-    statusOpening: "Đang mở ứng dụng email với thông tin đã điền sẵn — gửi khi bạn đã sẵn sàng.",
-    statusSubmitted: "Mở ứng dụng email của bạn, gửi đến",
-    emailFields: {
-      name: "Họ và tên",
-      email: "Email",
-      phone: "Điện thoại",
-      projectType: "Loại dự án",
-    },
+    submitting: "Đang gửi…",
+    statusSuccess: "Cảm ơn bạn — tin nhắn đã được gửi. Chúng tôi sẽ phản hồi sớm nhất có thể.",
+    statusError: "Đã có lỗi xảy ra khi gửi tin nhắn. Vui lòng thử lại hoặc gửi email trực tiếp cho chúng tôi.",
+    errorInvalidEmail: "Vui lòng nhập một địa chỉ email hợp lệ.",
   },
   footer: {
     tagline: "TVC, phim và music video không giống bất kỳ ai khác.",

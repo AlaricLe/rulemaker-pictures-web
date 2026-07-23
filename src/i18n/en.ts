@@ -159,14 +159,10 @@ export const en: Dictionary = {
       Other: "Other",
     },
     submit: "Submit",
-    statusOpening: "Opening your email client with the details filled in — send when ready.",
-    statusSubmitted: "Opens your email client, addressed to",
-    emailFields: {
-      name: "Name",
-      email: "Email",
-      phone: "Phone",
-      projectType: "Project type",
-    },
+    submitting: "Sending…",
+    statusSuccess: "Thanks — your message has been sent. We'll get back to you soon.",
+    statusError: "Something went wrong sending your message. Please try again, or email us directly.",
+    errorInvalidEmail: "Please enter a valid email address.",
   },
   footer: {
     tagline: "Commercials, films, and music videos that don’t look like everyone else’s.",

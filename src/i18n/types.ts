@@ -88,14 +88,10 @@ export type Dictionary = {
     };
     projectTypeLabels: Record<ProjectTypeId, string>;
     submit: string;
-    statusOpening: string;
-    statusSubmitted: string;
-    emailFields: {
-      name: string;
-      email: string;
-      phone: string;
-      projectType: string;
-    };
+    submitting: string;
+    statusSuccess: string;
+    statusError: string;
+    errorInvalidEmail: string;
   };
   footer: {
     tagline: string;

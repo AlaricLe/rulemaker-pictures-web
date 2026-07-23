@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useReducedMotion } from "motion/react";
 import { services } from "@/data/services";
 import { Reveal } from "@/components/Reveal";
 import { Button } from "@/components/Button";
@@ -9,7 +8,6 @@ import { useLanguage } from "@/i18n/LanguageProvider";
 
 export function Services() {
   const { t } = useLanguage();
-  const prefersReducedMotion = useReducedMotion();
 
   return (
     <section id="services" className="border-t border-ink/10 bg-bg py-24 sm:py-32">
@@ -43,13 +41,7 @@ export function Services() {
 
         <Reveal delay={0.2} y={16}>
           <div className="mt-16">
-            <Button
-              href="#contact"
-              variant="primary"
-              className={`px-8 py-4 text-base uppercase sm:text-lg ${
-                prefersReducedMotion ? "" : "animate-cta-pulse"
-              }`}
-            >
+            <Button href="#contact" variant="primary" className="px-8 py-4 text-base uppercase sm:text-lg">
               {t.services.ctaLabel}
             </Button>
           </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { navLinks, site } from "@/data/site";
@@ -9,11 +9,15 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import logo from "@/assets/brand/logo-transparent.png";
 
+const focusableSelector = 'a[href], button:not([disabled])';
+
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const { t } = useLanguage();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const toggleButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 64);
@@ -24,14 +28,43 @@ export function Header() {
 
   useEffect(() => {
     if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+
+    const toggleButton = toggleButtonRef.current;
+    const mainEl = document.getElementById("main-content");
+    const footerEl = document.querySelector("footer");
+    mainEl?.setAttribute("inert", "");
+    footerEl?.setAttribute("inert", "");
+
+    const panel = panelRef.current;
+    const focusables = panel?.querySelectorAll<HTMLElement>(focusableSelector);
+    const first = focusables?.[0];
+    const last = focusables?.[focusables.length - 1];
+    first?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        return;
+      }
+      if (e.key !== "Tab" || !first || !last) return;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
-    window.addEventListener("keydown", onKey);
+
+    window.addEventListener("keydown", onKeyDown);
     document.body.style.overflow = "hidden";
+
     return () => {
-      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
+      mainEl?.removeAttribute("inert");
+      footerEl?.removeAttribute("inert");
+      toggleButton?.focus();
     };
   }, [menuOpen]);
 
@@ -67,6 +100,7 @@ export function Header() {
           </div>
 
           <button
+            ref={toggleButtonRef}
             type="button"
             className="flex h-11 w-11 items-center justify-center text-ink md:hidden"
             aria-label={menuOpen ? t.common.closeMenu : t.common.openMenu}
@@ -82,7 +116,11 @@ export function Header() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            ref={panelRef}
             id="mobile-nav"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
             className="fixed inset-0 z-[var(--z-modal)] flex flex-col bg-bg md:hidden"
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}

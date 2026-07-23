@@ -53,7 +53,7 @@ export function Work() {
 
           <Reveal delay={0.1} y={16}>
             <div
-              className="flex flex-wrap gap-x-6 gap-y-2"
+              className="flex flex-wrap gap-x-4 gap-y-1"
               role="group"
               aria-label={t.work.filterAriaLabel}
             >
@@ -63,7 +63,7 @@ export function Work() {
                   type="button"
                   onClick={() => setFilter(category)}
                   aria-pressed={filter === category}
-                  className={`font-sans text-sm transition-colors duration-200 ${
+                  className={`inline-flex min-h-11 items-center px-1 font-sans text-sm transition-colors duration-200 ${
                     filter === category ? "text-primary" : "text-ink/60 hover:text-ink"
                   }`}
                 >

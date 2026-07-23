@@ -102,13 +102,7 @@ export function Hero() {
           >
             {t.hero.ctaPrimary}
           </Button>
-          <Button
-            href="#work"
-            variant="ghost"
-            className={`px-8 py-4 text-base sm:text-lg ${
-              prefersReducedMotion ? "" : "animate-cta-pulse"
-            }`}
-          >
+          <Button href="#work" variant="ghost" className="px-8 py-4 text-base sm:text-lg">
             {t.hero.ctaSecondary}
           </Button>
         </motion.div>

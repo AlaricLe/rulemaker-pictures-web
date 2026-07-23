@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
 import { useLanguage } from "@/i18n/LanguageProvider";
@@ -7,19 +8,45 @@ import founderPortrait from "@/assets/brand/founder-portrait.png";
 
 export function About() {
   const { t } = useLanguage();
+  const sectionRef = useRef<HTMLElement>(null);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadVideo(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section id="about" className="relative overflow-hidden border-t border-ink/10 py-24 sm:py-32">
+    <section
+      ref={sectionRef}
+      id="about"
+      className="relative overflow-hidden border-t border-ink/10 bg-surface-1 py-24 sm:py-32"
+    >
       <div className="absolute inset-0">
-        <video
-          src="/videos/about-bg.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="h-full w-full object-cover"
-        />
+        {shouldLoadVideo && (
+          <video
+            src="/videos/about-bg.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="none"
+            className="h-full w-full object-cover"
+          />
+        )}
         <div className="absolute inset-0 bg-bg/75" />
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/30 to-transparent" />
       </div>
@@ -43,7 +70,7 @@ export function About() {
         </Reveal>
 
         <Reveal variant="blur" delay={0.1}>
-          <h2 className="whitespace-nowrap font-display text-[2.8125rem] font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-[3.375rem]">
+          <h2 className="text-balance font-display text-[2.8125rem] font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-[3.375rem]">
             {t.about.heading}
           </h2>
 

@@ -15,7 +15,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
         type="button"
         onClick={() => setLocale("en")}
         aria-pressed={locale === "en"}
-        className={`transition-colors duration-200 ${
+        className={`inline-flex min-h-11 items-center px-1 transition-colors duration-200 ${
           locale === "en" ? "text-ink" : "hover:text-ink"
         }`}
       >
@@ -28,7 +28,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
         type="button"
         onClick={() => setLocale("vi")}
         aria-pressed={locale === "vi"}
-        className={`transition-colors duration-200 ${
+        className={`inline-flex min-h-11 items-center px-1 transition-colors duration-200 ${
           locale === "vi" ? "text-ink" : "hover:text-ink"
         }`}
       >

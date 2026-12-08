@@ -1,24 +1,36 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Be_Vietnam_Pro } from "next/font/google";
+import localFont from "next/font/local";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import { MotionProvider } from "@/components/MotionProvider";
 import "./globals.css";
 
-const playfairDisplay = Playfair_Display({
+// Self-hosted (OFL, src/assets/fonts/OFL.txt) instead of next/font/google:
+// Turbopack's Google font loader intermittently failed builds on Vercel with
+// "next/font/google queries have exactly one entry" (reproduced locally when
+// its font cache is shared/stale). Local files take the network and that
+// loader out of the build entirely.
+//
+// Files are subset to Google's `latin` + `vietnamese` ranges from the
+// google/fonts originals. Playfair is the variable font clamped to wght
+// 500–600 — the only weights the UI uses (font-medium / font-semibold).
+const playfairDisplay = localFont({
   variable: "--font-playfair-display",
-  subsets: ["latin"],
-  // Only the weights the UI uses (font-medium / font-semibold); 700 and italic
-  // were downloaded but never rendered.
-  weight: ["500", "600"],
-  style: ["normal"],
+  src: "../assets/fonts/PlayfairDisplay-latin-vi-wght500-600.woff2",
+  weight: "500 600",
+  style: "normal",
   display: "swap",
+  fallback: ["Georgia", "serif"],
 });
 
-const beVietnamPro = Be_Vietnam_Pro({
+const beVietnamPro = localFont({
   variable: "--font-be-vietnam-pro",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  src: [
+    { path: "../assets/fonts/BeVietnamPro-Regular-latin-vi.woff2", weight: "400", style: "normal" },
+    { path: "../assets/fonts/BeVietnamPro-Medium-latin-vi.woff2", weight: "500", style: "normal" },
+    { path: "../assets/fonts/BeVietnamPro-SemiBold-latin-vi.woff2", weight: "600", style: "normal" },
+  ],
   display: "swap",
+  fallback: ["-apple-system", "Segoe UI", "sans-serif"],
 });
 
 const siteUrl = "https://rulemakerpictures.vn";

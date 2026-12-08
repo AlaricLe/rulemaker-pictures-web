@@ -17,6 +17,8 @@ export function Contact() {
   );
   const [submitted, setSubmitted] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
+  const [mapLoaded, setMapLoaded] = useState(false);
+  const mapQuery = encodeURIComponent(site.address.mapQuery);
 
   useEffect(() => {
     if (!emailCopied) return;
@@ -77,16 +79,39 @@ export function Contact() {
             />
           </div>
 
-          <div className="mt-6 overflow-hidden rounded-sm border border-ink/10">
-            <iframe
-              title={t.contact.mapTitle}
-              src={`https://www.google.com/maps?q=${encodeURIComponent(
-                site.address.mapQuery,
-              )}&output=embed`}
-              className="h-64 w-full"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+          {/* Map facade: the Google Maps embed pulls ~1 MB of third-party JS,
+              so it only loads when someone actually asks for it. */}
+          <div className="mt-6 h-64 overflow-hidden rounded-sm border border-ink/10">
+            {mapLoaded ? (
+              <iframe
+                title={t.contact.mapTitle}
+                src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+                className="h-full w-full"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            ) : (
+              <div className="flex h-full flex-col items-start justify-end gap-4 bg-surface-1 p-6">
+                <PinIcon />
+                <p className="text-sm leading-relaxed text-ink/80">
+                  {site.address.line1}
+                  <br />
+                  {site.address.line2}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={() => setMapLoaded(true)} className={quickLinkClass}>
+                    {t.contact.mapShow}
+                  </button>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className={quickLinkClass}
+                  >
+                    {t.contact.mapOpen}
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
         </Reveal>
 
@@ -231,5 +256,19 @@ export function Contact() {
         </Reveal>
       </div>
     </section>
+  );
+}
+
+function PinIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="text-ink/60">
+      <path
+        d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="10" r="2.3" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
   );
 }

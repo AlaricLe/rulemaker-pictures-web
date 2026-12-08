@@ -6,6 +6,7 @@ import { site } from "@/data/site";
 import { Button } from "@/components/Button";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+import { useBackgroundVideoEligible } from "@/lib/useBackgroundVideoEligible";
 
 const easeOutQuart = [0.25, 1, 0.5, 1] as const;
 
@@ -15,11 +16,16 @@ export function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const { t } = useLanguage();
 
-  // Background video: never autoplays for reduced-motion users, can always be
-  // paused (WCAG 2.2.2), and stops decoding once the hero is scrolled away.
-  // `null` = the visitor hasn't toggled it, so fall back to the motion setting.
+  // Background video (8.7 MB): autoplays only on desktop-class connections
+  // after the page has loaded (see useBackgroundVideoEligible); everyone else
+  // sees the poster and can opt in with the play button. It can always be
+  // paused (WCAG 2.2.2) and stops decoding once the hero is scrolled away.
+  // `null` = the visitor hasn't toggled it, so fall back to eligibility.
+  const autoplayEligible = useBackgroundVideoEligible();
   const [userPaused, setUserPaused] = useState<boolean | null>(null);
-  const shouldPlay = userPaused === null ? !prefersReducedMotion : !userPaused;
+  const shouldPlay = userPaused === null ? autoplayEligible : !userPaused;
+  // No `src` until the video is actually wanted — the poster costs 28 KB.
+  const videoSrc = shouldPlay || userPaused !== null ? "/videos/hero-bg.mp4" : undefined;
   const heroInView = useInView(sectionRef, { amount: 0.05 });
 
   useEffect(() => {
@@ -32,7 +38,7 @@ export function Hero() {
     } else {
       video.pause();
     }
-  }, [shouldPlay, heroInView]);
+  }, [shouldPlay, heroInView, videoSrc]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -65,12 +71,12 @@ export function Hero() {
       >
         <video
           ref={videoRef}
-          src="/videos/hero-bg.mp4"
+          src={videoSrc}
           poster="/videos/hero-poster.webp"
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           aria-hidden="true"
           className="h-full w-full object-cover"
         />

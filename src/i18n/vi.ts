@@ -145,6 +145,8 @@ export const vi: Dictionary = {
     intro: "Hãy cho chúng tôi biết bạn đang thực hiện điều gì. Chúng tôi sẽ phản hồi từ Hà Nội, thường trong vòng một ngày.",
     photoAlt: "Hậu trường tại một trường quay của Rulemaker Pictures.",
     mapTitle: "Bản đồ đến studio Rulemaker Pictures",
+    mapShow: "Hiện bản đồ",
+    mapOpen: "Mở Google Maps",
     labels: {
       name: "Họ và tên",
       email: "Địa chỉ email",

@@ -75,6 +75,8 @@ export type Dictionary = {
     intro: string;
     photoAlt: string;
     mapTitle: string;
+    mapShow: string;
+    mapOpen: string;
     labels: {
       name: string;
       email: string;

@@ -5,13 +5,14 @@ import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import founderPortrait from "@/assets/brand/founder-portrait.webp";
-import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+import { useBackgroundVideoEligible } from "@/lib/useBackgroundVideoEligible";
 
 export function About() {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
-  const prefersReducedMotion = usePrefersReducedMotion();
+  // Desktop-class connections only, after page load (phones get the overlay alone).
+  const videoEligible = useBackgroundVideoEligible();
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -38,7 +39,7 @@ export function About() {
       className="relative overflow-hidden border-t border-ink/10 bg-surface-1 py-24 sm:py-32"
     >
       <div className="absolute inset-0">
-        {shouldLoadVideo && !prefersReducedMotion && (
+        {shouldLoadVideo && videoEligible && (
           <video
             src="/videos/about-bg.mp4"
             autoPlay

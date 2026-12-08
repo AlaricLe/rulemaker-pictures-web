@@ -7,8 +7,10 @@ import "./globals.css";
 const playfairDisplay = Playfair_Display({
   variable: "--font-playfair-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
+  // Only the weights the UI uses (font-medium / font-semibold); 700 and italic
+  // were downloaded but never rendered.
+  weight: ["500", "600"],
+  style: ["normal"],
   display: "swap",
 });
 

@@ -141,6 +141,8 @@ export const en: Dictionary = {
     intro: "Tell us what you’re making. We’ll reply from Hanoi, usually within a day.",
     photoAlt: "Behind the scenes on a Rulemaker Pictures production set.",
     mapTitle: "Map to Rulemaker Pictures studio",
+    mapShow: "Show map",
+    mapOpen: "Open in Google Maps",
     labels: {
       name: "Your name",
       email: "Email address",

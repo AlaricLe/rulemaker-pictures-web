@@ -1,0 +1,39 @@
+# CI: lint + production build on every push to main and every PR.
+# Deployment (CD) is handled by Vercel's Git integration, not this workflow:
+#   - push/merge to main  -> production deploy
+#   - any other branch/PR -> preview deploy (URL posted on the PR)
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint & build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      # `next build` also runs the TypeScript type-check.
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1

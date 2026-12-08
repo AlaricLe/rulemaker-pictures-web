@@ -23,6 +23,16 @@ npm run build
 npm start
 ```
 
+## CI / Deployment
+
+- **CI** — `.github/workflows/ci.yml` runs `npm ci`, `npm run lint` and
+  `npm run build` on every push to `main` and every pull request. Keep
+  `package-lock.json` in sync with `package.json` (commit it after
+  `npm install`), otherwise `npm ci` fails.
+- **CD** — Vercel's Git integration: merging/pushing to `main` deploys to
+  production; every other branch/PR gets a preview deployment whose URL is
+  posted on the PR. No Vercel tokens live in this repo.
+
 ## Notes
 
 - Portfolio entries in `src/data/projects.ts` are real client work (per the

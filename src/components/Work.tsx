@@ -2,11 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { projectCategories, projects, type Project, type ProjectCategory } from "@/data/projects";
 import { Reveal } from "@/components/Reveal";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import type { Dictionary, Locale } from "@/i18n/types";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 const easeOutQuart = [0.25, 1, 0.5, 1] as const;
 
@@ -18,16 +19,48 @@ function formatProjectDate(date: string, locale: Locale) {
   }).format(new Date(`${date}T00:00:00`));
 }
 
-// Bento-style span pattern for a 6-column desktop grid — asymmetric on
-// purpose (brand.md permits art direction per section over identical cards).
-const spanPattern = [
-  "sm:col-span-4 sm:row-span-2",
-  "sm:col-span-2",
-  "sm:col-span-2",
-  "sm:col-span-2",
-  "sm:col-span-2",
-  "sm:col-span-2",
-];
+// Bento-style layout for a 6-column desktop grid — asymmetric on purpose
+// (brand.md permits art direction per section over identical cards). The
+// pattern is derived from the item count so filtered views never leave holes:
+// a 4×2 feature + two stacked 2×1 cards fill the first two rows, then the rest
+// run in rows of three, with the last row widened to 3+3 when it would
+// otherwise end short.
+type CardLayout = { className: string; sizes: string };
+
+const FEATURE: CardLayout = {
+  className: "sm:col-span-4 sm:row-span-2",
+  sizes: "(max-width: 640px) 100vw, 66vw",
+};
+const THIRD: CardLayout = { className: "sm:col-span-2", sizes: "(max-width: 640px) 100vw, 33vw" };
+const HALF: CardLayout = { className: "sm:col-span-3", sizes: "(max-width: 640px) 100vw, 50vw" };
+const HALF_TALL: CardLayout = {
+  className: "sm:col-span-3 sm:row-span-2",
+  sizes: "(max-width: 640px) 100vw, 50vw",
+};
+const FULL: CardLayout = {
+  className: "sm:col-span-6 sm:row-span-2",
+  sizes: "100vw",
+};
+
+function getCardLayout(index: number, count: number): CardLayout {
+  if (count === 1) return FULL;
+  if (count === 2) return HALF_TALL;
+  if (count === 4) return HALF;
+  if (index === 0) return FEATURE;
+  if (index < 3) return THIRD;
+
+  const rest = count - 3;
+  const posInRest = index - 3;
+  const remainder = rest % 3;
+  // Widen the tail so the final row(s) are always full.
+  const widenedTail = remainder === 1 ? 4 : remainder === 2 ? 2 : 0;
+  return posInRest >= rest - widenedTail ? HALF : THIRD;
+}
+
+// Only offer filters that actually have work behind them.
+const availableCategories = projectCategories.filter((category) =>
+  projects.some((project) => project.category === category),
+);
 
 type Filter = "All" | ProjectCategory;
 
@@ -57,7 +90,7 @@ export function Work() {
               role="group"
               aria-label={t.work.filterAriaLabel}
             >
-              {(["All", ...projectCategories] as Filter[]).map((category) => (
+              {(["All", ...availableCategories] as Filter[]).map((category) => (
                 <button
                   key={category}
                   type="button"
@@ -75,16 +108,24 @@ export function Work() {
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-6 sm:auto-rows-[16rem]">
-          {filtered.map((project, i) => (
-            <Reveal
-              key={project.slug}
-              delay={(i % 6) * 0.06}
-              variant="clip"
-              className={spanPattern[i % spanPattern.length]}
-            >
-              <ProjectCard project={project} t={t} onOpen={() => setActiveProject(project)} />
-            </Reveal>
-          ))}
+          {filtered.map((project, i) => {
+            const layout = getCardLayout(i, filtered.length);
+            return (
+              <Reveal
+                key={project.slug}
+                delay={(i % 6) * 0.06}
+                variant="clip"
+                className={layout.className}
+              >
+                <ProjectCard
+                  project={project}
+                  t={t}
+                  sizes={layout.sizes}
+                  onOpen={() => setActiveProject(project)}
+                />
+              </Reveal>
+            );
+          })}
         </div>
 
         {filtered.length === 0 && <p className="mt-12 text-sm text-muted">{t.work.emptyMessage}</p>}
@@ -98,13 +139,20 @@ export function Work() {
 function ProjectCard({
   project,
   t,
+  sizes,
   onOpen,
 }: {
   project: Project;
   t: Dictionary;
+  sizes: string;
   onOpen: () => void;
 }) {
   const copy = t.work.projects[project.slug];
+
+  // Meta line + expand icon reveal on hover for mouse users, on keyboard
+  // focus, and are always visible on touch devices (no hover to reveal them).
+  const revealOnInteract =
+    "opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100";
 
   return (
     <button
@@ -116,13 +164,15 @@ function ProjectCard({
         src={project.image}
         alt={copy.imageAlt}
         fill
-        sizes="(max-width: 640px) 100vw, 50vw"
-        className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
+        sizes={sizes}
+        className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105 group-focus-visible:scale-105"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/10 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-95" />
+      <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/10 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-95 group-focus-visible:opacity-95" />
 
       <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-5">
-        <span className="font-sans text-xs font-medium tracking-[0.08em] text-primary uppercase opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+        <span
+          className={`font-sans text-xs font-medium tracking-[0.08em] text-primary uppercase ${revealOnInteract}`}
+        >
           {t.work.categories[project.category]} · {project.date.slice(0, 4)}
         </span>
         <span className="font-display text-xl font-medium text-ink sm:text-2xl">
@@ -130,7 +180,9 @@ function ProjectCard({
         </span>
       </div>
 
-      <span className="absolute right-4 top-4 flex h-9 w-9 -translate-y-1 items-center justify-center rounded-full bg-ink/10 text-ink opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+      <span
+        className={`absolute right-4 top-4 flex h-9 w-9 -translate-y-1 items-center justify-center rounded-full bg-ink/10 text-ink backdrop-blur-sm group-hover:translate-y-0 group-focus-visible:translate-y-0 [@media(hover:none)]:translate-y-0 ${revealOnInteract}`}
+      >
         <ExpandIcon />
       </span>
     </button>
@@ -149,7 +201,7 @@ function Lightbox({
   onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const copy = project ? t.work.projects[project.slug] : null;
 
   useEffect(() => {
@@ -162,9 +214,21 @@ function Lightbox({
     }
   }, [project]);
 
+  // showModal() doesn't stop the page behind from scrolling — lock it.
+  const isOpen = project !== null;
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [isOpen]);
+
   return (
     <dialog
       ref={dialogRef}
+      aria-labelledby={project ? "lightbox-title" : undefined}
       onClose={onClose}
       onClick={(e) => {
         if (e.target === dialogRef.current) onClose();
@@ -205,12 +269,12 @@ function Lightbox({
                 type="button"
                 onClick={onClose}
                 aria-label={t.work.closeAria}
-                className="flex h-9 w-9 items-center justify-center rounded-full text-ink/70 transition-colors duration-200 hover:text-ink"
+                className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink/70 transition-colors duration-200 hover:bg-ink/10 hover:text-ink"
               >
                 <CloseIcon />
               </button>
             </div>
-            <h3 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
+            <h3 id="lightbox-title" className="font-display text-2xl font-semibold text-ink sm:text-3xl">
               {copy.title}
             </h3>
             <p className="max-w-[65ch] text-base leading-relaxed text-ink/80">{copy.summary}</p>

@@ -22,6 +22,8 @@ export const en: Dictionary = {
     ctaSecondary: "Watch our projects",
     scroll: "Scroll",
     scrollAria: "Scroll to our projects",
+    pauseVideo: "Pause background video",
+    playVideo: "Play background video",
   },
   about: {
     heading: "RULEMAKER PICTURES",
@@ -159,8 +161,17 @@ export const en: Dictionary = {
       Other: "Other",
     },
     submit: "Submit",
-    statusOpening: "Opening your email client with the details filled in — send when ready.",
+    statusOpening:
+      "Opening your email app with the details filled in. Nothing opened? Use one of the quick options above, or copy our email.",
     statusSubmitted: "Opens your email client, addressed to",
+    quick: {
+      heading: "Rather talk it through?",
+      call: "Call",
+      zalo: "Zalo",
+      messenger: "Messenger",
+      copyEmail: "Copy email",
+      copied: "Email copied",
+    },
     emailFields: {
       name: "Name",
       email: "Email",

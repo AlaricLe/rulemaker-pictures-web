@@ -4,12 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import founderPortrait from "@/assets/brand/founder-portrait.png";
+import founderPortrait from "@/assets/brand/founder-portrait.webp";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 export function About() {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -36,7 +38,7 @@ export function About() {
       className="relative overflow-hidden border-t border-ink/10 bg-surface-1 py-24 sm:py-32"
     >
       <div className="absolute inset-0">
-        {shouldLoadVideo && (
+        {shouldLoadVideo && !prefersReducedMotion && (
           <video
             src="/videos/about-bg.mp4"
             autoPlay
@@ -44,6 +46,7 @@ export function About() {
             loop
             playsInline
             preload="none"
+            aria-hidden="true"
             className="h-full w-full object-cover"
           />
         )}

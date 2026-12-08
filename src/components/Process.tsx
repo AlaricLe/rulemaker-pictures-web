@@ -1,13 +1,14 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { Reveal } from "@/components/Reveal";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 
 export function Process() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const { t } = useLanguage();
 
   return (

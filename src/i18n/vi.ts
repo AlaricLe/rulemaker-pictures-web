@@ -22,6 +22,8 @@ export const vi: Dictionary = {
     ctaSecondary: "Xem dự án của chúng tôi",
     scroll: "Cuộn",
     scrollAria: "Cuộn xuống phần dự án nổi bật",
+    pauseVideo: "Tạm dừng video nền",
+    playVideo: "Phát video nền",
   },
   about: {
     heading: "RULEMAKER PICTURES",
@@ -163,8 +165,17 @@ export const vi: Dictionary = {
       Other: "Khác",
     },
     submit: "Gửi",
-    statusOpening: "Đang mở ứng dụng email với thông tin đã điền sẵn — gửi khi bạn đã sẵn sàng.",
+    statusOpening:
+      "Đang mở ứng dụng email với thông tin đã điền sẵn. Không thấy gì mở ra? Hãy dùng các kênh liên hệ nhanh ở trên, hoặc sao chép email của chúng tôi.",
     statusSubmitted: "Mở ứng dụng email của bạn, gửi đến",
+    quick: {
+      heading: "Muốn trao đổi trực tiếp?",
+      call: "Gọi điện",
+      zalo: "Zalo",
+      messenger: "Messenger",
+      copyEmail: "Sao chép email",
+      copied: "Đã sao chép email",
+    },
     emailFields: {
       name: "Họ và tên",
       email: "Email",

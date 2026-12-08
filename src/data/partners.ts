@@ -1,18 +1,18 @@
 import type { StaticImageData } from "next/image";
-import tpbank from "@/assets/partners/tpbank.png";
-import vietcombank from "@/assets/partners/vietcombank.png";
-import seabank from "@/assets/partners/seabank.png";
-import vinhomes from "@/assets/partners/vinhomes.png";
-import sunGroup from "@/assets/partners/sun-group.png";
-import cenGroup from "@/assets/partners/cen-group.png";
-import dibao from "@/assets/partners/dibao.png";
-import cuuVanLong from "@/assets/partners/cuu-van-long.png";
-import agribank from "@/assets/partners/agribank.png";
-import cmcTelecom from "@/assets/partners/cmc-telecom.png";
-import coMemHomeLab from "@/assets/partners/co-mem-homelab.png";
-import aceFoods from "@/assets/partners/ace-foods.jpg";
-import garena from "@/assets/partners/garena.png";
-import vinfast from "@/assets/partners/vinfast.png";
+import tpbank from "@/assets/partners/tpbank.webp";
+import vietcombank from "@/assets/partners/vietcombank.webp";
+import seabank from "@/assets/partners/seabank.webp";
+import vinhomes from "@/assets/partners/vinhomes.webp";
+import sunGroup from "@/assets/partners/sun-group.webp";
+import cenGroup from "@/assets/partners/cen-group.webp";
+import dibao from "@/assets/partners/dibao.webp";
+import cuuVanLong from "@/assets/partners/cuu-van-long.webp";
+import agribank from "@/assets/partners/agribank.webp";
+import cmcTelecom from "@/assets/partners/cmc-telecom.webp";
+import coMemHomeLab from "@/assets/partners/co-mem-homelab.webp";
+import aceFoods from "@/assets/partners/ace-foods.webp";
+import garena from "@/assets/partners/garena.webp";
+import vinfast from "@/assets/partners/vinfast.webp";
 import sunPhuQuocAirways from "@/assets/partners/sun-phu-quoc-airways.webp";
 
 export type Partner = {

@@ -19,8 +19,18 @@ function subscribe(callback: () => void) {
 
 function getSnapshot(): Locale {
   if (cachedLocale === null) {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    cachedLocale = stored === "vi" ? "vi" : "en";
+    let stored: string | null = null;
+    try {
+      stored = window.localStorage.getItem(STORAGE_KEY);
+    } catch {
+      // Storage blocked (private mode / disabled cookies) — fall through.
+    }
+    if (stored === "vi" || stored === "en") {
+      cachedLocale = stored;
+    } else {
+      // First visit: follow the browser language so Vietnamese visitors land on VI.
+      cachedLocale = navigator.language.toLowerCase().startsWith("vi") ? "vi" : "en";
+    }
   }
   return cachedLocale;
 }
@@ -31,7 +41,11 @@ function getServerSnapshot(): Locale {
 
 function setStoredLocale(next: Locale) {
   cachedLocale = next;
-  window.localStorage.setItem(STORAGE_KEY, next);
+  try {
+    window.localStorage.setItem(STORAGE_KEY, next);
+  } catch {
+    // Storage blocked — the choice still applies for this page view.
+  }
   listeners.forEach((listener) => listener());
 }
 

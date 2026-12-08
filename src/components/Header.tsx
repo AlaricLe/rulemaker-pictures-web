@@ -2,19 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { navLinks, site } from "@/data/site";
 import { Button } from "@/components/Button";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import logo from "@/assets/brand/logo-transparent.png";
+import logo from "@/assets/brand/logo-transparent.webp";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 const focusableSelector = 'a[href], button:not([disabled])';
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const { t } = useLanguage();
   const panelRef = useRef<HTMLDivElement>(null);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
@@ -77,7 +78,13 @@ export function Header() {
       >
         <div className="mx-auto flex max-w-[90rem] items-center justify-between px-6 py-3 sm:px-10">
           <a href="#top" className="flex items-center" aria-label={site.shortName}>
-            <Image src={logo} alt={site.shortName} priority className="h-9 w-auto sm:h-12" />
+            <Image
+              src={logo}
+              alt={site.shortName}
+              priority
+              sizes="(min-width: 640px) 254px, 190px"
+              className="h-9 w-auto sm:h-12"
+            />
           </a>
 
           <nav className="hidden items-center gap-10 md:flex" aria-label="Primary">
@@ -128,7 +135,7 @@ export function Header() {
             transition={{ duration: 0.25, ease: [0.25, 1, 0.5, 1] }}
           >
             <div className="flex items-center justify-between px-6 py-5">
-              <Image src={logo} alt={site.shortName} className="h-9 w-auto" />
+              <Image src={logo} alt={site.shortName} sizes="190px" className="h-9 w-auto" />
               <button
                 type="button"
                 className="flex h-11 w-11 items-center justify-center text-ink"

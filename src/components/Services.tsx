@@ -26,6 +26,7 @@ export function Services() {
                   src={service.icon}
                   alt=""
                   aria-hidden="true"
+                  sizes="48px"
                   className="h-12 w-12 opacity-80 transition-opacity duration-300 group-hover:opacity-100"
                 />
                 <h3 className="font-display text-2xl font-medium text-ink transition-colors duration-300 group-hover:text-primary sm:text-3xl">

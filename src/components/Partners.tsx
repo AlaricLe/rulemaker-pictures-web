@@ -4,7 +4,7 @@ import Image from "next/image";
 import { partners } from "@/data/partners";
 import { Reveal } from "@/components/Reveal";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import wallTexture from "@/assets/textures/wall-texture.png";
+import wallTexture from "@/assets/textures/wall-texture.webp";
 
 export function Partners() {
   const { t } = useLanguage();
@@ -12,7 +12,7 @@ export function Partners() {
   return (
     <section id="partners" className="relative border-t border-ink/10 py-24 sm:py-32">
       <div className="absolute inset-0">
-        <Image src={wallTexture} alt="" fill className="object-cover" />
+        <Image src={wallTexture} alt="" fill sizes="100vw" quality={60} className="object-cover" />
         <div className="absolute inset-0 bg-surface-1/85" />
       </div>
 
@@ -33,6 +33,8 @@ export function Partners() {
                 <Image
                   src={partner.logo}
                   alt={partner.name}
+                  // Tile width per grid breakpoint (2/3/4/5 cols), minus padding.
+                  sizes="(min-width: 1024px) 15vw, (min-width: 768px) 20vw, (min-width: 640px) 28vw, 42vw"
                   className="h-full w-full object-contain grayscale transition-all duration-300 group-hover:grayscale-0"
                 />
               </div>

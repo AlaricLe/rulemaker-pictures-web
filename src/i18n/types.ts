@@ -31,6 +31,8 @@ export type Dictionary = {
     ctaSecondary: string;
     scroll: string;
     scrollAria: string;
+    pauseVideo: string;
+    playVideo: string;
   };
   about: {
     heading: string;
@@ -90,6 +92,14 @@ export type Dictionary = {
     submit: string;
     statusOpening: string;
     statusSubmitted: string;
+    quick: {
+      heading: string;
+      call: string;
+      zalo: string;
+      messenger: string;
+      copyEmail: string;
+      copied: string;
+    };
     emailFields: {
       name: string;
       email: string;

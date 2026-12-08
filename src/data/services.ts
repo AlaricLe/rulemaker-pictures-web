@@ -1,6 +1,6 @@
-import tvcIcon from "@/assets/icons/tvc.png";
-import filmIcon from "@/assets/icons/film.png";
-import mvIcon from "@/assets/icons/mv.png";
+import tvcIcon from "@/assets/icons/tvc.webp";
+import filmIcon from "@/assets/icons/film.webp";
+import mvIcon from "@/assets/icons/mv.webp";
 import type { StaticImageData } from "next/image";
 import type { ServiceCode } from "@/i18n/types";
 

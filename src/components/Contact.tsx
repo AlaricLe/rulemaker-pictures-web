@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { site } from "@/data/site";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import contactPhoto from "@/assets/brand/contact-photo.png";
+import contactPhoto from "@/assets/brand/contact-photo.webp";
 
 const projectTypes = ["TV Commercial", "Film", "Music Video", "Other"] as const;
 
@@ -16,6 +16,26 @@ export function Contact() {
     projectTypes[0],
   );
   const [submitted, setSubmitted] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  useEffect(() => {
+    if (!emailCopied) return;
+    const timer = window.setTimeout(() => setEmailCopied(false), 2400);
+    return () => window.clearTimeout(timer);
+  }, [emailCopied]);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(site.contact.email);
+      setEmailCopied(true);
+    } catch {
+      // Clipboard blocked (insecure context / permissions) — fall back to mailto.
+      window.location.href = `mailto:${site.contact.email}`;
+    }
+  };
+
+  const quickLinkClass =
+    "inline-flex min-h-11 items-center rounded-full border border-ink/25 px-5 text-sm text-ink transition-colors duration-200 hover:border-ink/60";
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -77,6 +97,46 @@ export function Contact() {
           <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-ink/70">
             {t.contact.intro}
           </p>
+
+          {/* Quick channels — for VN clients, a call or Zalo usually beats a form. */}
+          <div className="mt-8">
+            <p className="text-sm text-ink/80">{t.contact.quick.heading}</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              <li>
+                <a href={site.contact.phoneHref} className={quickLinkClass}>
+                  {t.contact.quick.call} · {site.contact.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={site.socials.zalo}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className={quickLinkClass}
+                >
+                  {t.contact.quick.zalo}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={site.socials.messenger}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className={quickLinkClass}
+                >
+                  {t.contact.quick.messenger}
+                </a>
+              </li>
+              <li>
+                <button type="button" onClick={copyEmail} className={quickLinkClass}>
+                  {emailCopied ? `✓ ${t.contact.quick.copied}` : t.contact.quick.copyEmail}
+                </button>
+              </li>
+            </ul>
+            <p role="status" className="sr-only">
+              {emailCopied ? t.contact.quick.copied : ""}
+            </p>
+          </div>
 
           <form onSubmit={handleSubmit} className="mt-10 flex flex-col gap-6">
             <div className="flex flex-col gap-2">

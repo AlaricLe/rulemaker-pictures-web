@@ -4,9 +4,14 @@ export type NavKey = "about" | "services" | "work" | "partners" | "contact";
 
 export type ServiceCode = "TVC" | "Film" | "MV";
 
-export type ProjectCategory = "TVC" | "Film" | "Music Video";
+export type ProjectCategory = "TVC" | "Film" | "Music Video" | "Event";
 
 export type ProjectSlug =
+  | "pvi-bao-hiem-dau-khi-tvc"
+  | "techcomlife-song-tron-film"
+  | "better-choice-award-tvc"
+  | "kidplaza-2026-event"
+  | "kol-koc-tin-nhiem-tvc"
   | "sun-phuquoc-airways-tvc"
   | "bao-tin-minh-chau-tet-tvc"
   | "sealoyalty-tvc"
@@ -59,6 +64,9 @@ export type Dictionary = {
     categories: Record<ProjectCategory, string>;
     emptyMessage: string;
     closeAria: string;
+    /** Label prefix for the video switcher when a project has several cuts ("Video" → "Video 1"). */
+    videoTab: string;
+    videoTabsAria: string;
     creditLabels: {
       productionHouse: string;
       director: string;

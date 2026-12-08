@@ -233,7 +233,7 @@ function Lightbox({
       onClick={(e) => {
         if (e.target === dialogRef.current) onClose();
       }}
-      className="m-auto max-h-[90vh] w-[min(90vw,64rem)] overflow-hidden rounded-md bg-surface-1 p-0 text-ink backdrop:bg-bg/85 backdrop:backdrop-blur-sm"
+      className="m-auto max-h-[90vh] w-[min(90vw,64rem)] overflow-y-auto overscroll-contain rounded-md bg-surface-1 p-0 text-ink backdrop:bg-bg/85 backdrop:backdrop-blur-sm"
     >
       {project && copy && (
         <motion.div
@@ -241,25 +241,8 @@ function Lightbox({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: easeOutQuart }}
         >
-          <div className="relative aspect-video w-full overflow-hidden">
-            {project.video ? (
-              <iframe
-                src={project.video}
-                allow="autoplay; fullscreen"
-                allowFullScreen
-                title={copy.title}
-                className="absolute inset-0 h-full w-full border-0"
-              />
-            ) : (
-              <Image
-                src={project.image}
-                alt={copy.imageAlt}
-                fill
-                sizes="90vw"
-                className="object-cover"
-              />
-            )}
-          </div>
+          {/* keyed by slug so the selected cut resets for each project */}
+          <LightboxMedia key={project.slug} project={project} t={t} title={copy.title} imageAlt={copy.imageAlt} />
           <div className="flex flex-col gap-3 p-6 sm:p-8">
             <div className="flex items-center justify-between gap-4">
               <span className="font-sans text-xs font-medium tracking-[0.08em] text-primary uppercase">
@@ -309,6 +292,65 @@ function Lightbox({
         </motion.div>
       )}
     </dialog>
+  );
+}
+
+function LightboxMedia({
+  project,
+  t,
+  title,
+  imageAlt,
+}: {
+  project: Project;
+  t: Dictionary;
+  title: string;
+  imageAlt: string;
+}) {
+  const videos = project.videos ?? [];
+  const [active, setActive] = useState(0);
+  const src = videos[active];
+
+  return (
+    <div>
+      <div className="relative aspect-video w-full overflow-hidden">
+        {src ? (
+          <iframe
+            key={src}
+            src={src}
+            allow="autoplay; fullscreen"
+            allowFullScreen
+            title={videos.length > 1 ? `${title} — ${t.work.videoTab} ${active + 1}` : title}
+            className="absolute inset-0 h-full w-full border-0"
+          />
+        ) : (
+          <Image src={project.image} alt={imageAlt} fill sizes="90vw" className="object-cover" />
+        )}
+      </div>
+
+      {videos.length > 1 && (
+        <div
+          role="group"
+          aria-label={t.work.videoTabsAria}
+          className="flex flex-wrap gap-2 px-6 pt-5 sm:px-8"
+        >
+          {videos.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => setActive(i)}
+              aria-pressed={active === i}
+              className={`min-h-11 rounded-full border px-4 text-sm transition-colors duration-200 ${
+                active === i
+                  ? "border-ink/60 text-ink"
+                  : "border-ink/20 text-ink/60 hover:border-ink/50 hover:text-ink"
+              }`}
+            >
+              {t.work.videoTab} {i + 1}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 

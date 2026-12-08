@@ -95,9 +95,12 @@ export const vi: Dictionary = {
       TVC: "TVC",
       Film: "Phim",
       "Music Video": "Music Video",
+      Event: "Sự kiện",
     },
     emptyMessage: "Chưa có dự án nào trong danh mục này.",
     closeAria: "Đóng chi tiết dự án",
+    videoTab: "Video",
+    videoTabsAria: "Chọn video",
     creditLabels: {
       productionHouse: "Production House",
       director: "Director",
@@ -105,6 +108,31 @@ export const vi: Dictionary = {
       dop: "D.O.P",
     },
     projects: {
+      "pvi-bao-hiem-dau-khi-tvc": {
+        title: "PVI — Tổng Công ty Bảo hiểm Dầu khí Việt Nam",
+        summary: "TVC sản xuất cho Tổng Công ty Bảo hiểm Dầu khí Việt Nam PVI.",
+        imageAlt: "Tòa nhà kính dưới bầu trời xanh, trích từ TVC PVI.",
+      },
+      "techcomlife-song-tron-film": {
+        title: "TECHCOMLIFE — Sống Trọn",
+        summary: "Phim tài liệu sản xuất cho Techcom Life.",
+        imageAlt: "Bác sĩ trao đổi cùng khách hàng, trích từ phim tài liệu TECHCOMLIFE “Sống Trọn”.",
+      },
+      "better-choice-award-tvc": {
+        title: "Better Choice Award",
+        summary: "TVC sản xuất cho giải thưởng Better Choice Award.",
+        imageAlt: "Thành phố và dòng sông lên đèn nhìn từ trên cao, trích từ TVC Better Choice Award.",
+      },
+      "kidplaza-2026-event": {
+        title: "KidPlaza — WeFamily Awards 2026",
+        summary: "Video sự kiện sản xuất cho WeFamily Awards 2026 của KidPlaza.",
+        imageAlt: "Bố mẹ cùng con gái đọc sách, trích từ video sự kiện WeFamily Awards 2026.",
+      },
+      "kol-koc-tin-nhiem-tvc": {
+        title: "KOL/KOC — Tín Nhiệm Người Có Ảnh Hưởng",
+        summary: "TVC cho chiến dịch “Tín nhiệm người có ảnh hưởng” dành cho KOL/KOC.",
+        imageAlt: "Ba nhà sáng tạo nội dung trao đổi bên cửa sổ văn phòng, trích từ TVC KOL/KOC Tín nhiệm người có ảnh hưởng.",
+      },
       "sun-phuquoc-airways-tvc": {
         title: "Sun PhuQuoc Airways",
         summary: "TVC được sản xuất cho Sun PhuQuoc Airways.",

@@ -91,9 +91,12 @@ export const en: Dictionary = {
       TVC: "TVC",
       Film: "Film",
       "Music Video": "Music Video",
+      Event: "Event",
     },
     emptyMessage: "No projects in this category yet.",
     closeAria: "Close project details",
+    videoTab: "Video",
+    videoTabsAria: "Choose a video",
     creditLabels: {
       productionHouse: "Production House",
       director: "Director",
@@ -101,6 +104,31 @@ export const en: Dictionary = {
       dop: "D.O.P",
     },
     projects: {
+      "pvi-bao-hiem-dau-khi-tvc": {
+        title: "PVI — Tổng Công ty Bảo hiểm Dầu khí Việt Nam",
+        summary: "A TVC produced for PVI, PetroVietnam Insurance Corporation.",
+        imageAlt: "Glass tower against a blue sky, from the PVI TVC.",
+      },
+      "techcomlife-song-tron-film": {
+        title: "TECHCOMLIFE — Sống Trọn",
+        summary: "A documentary produced for Techcom Life.",
+        imageAlt: "A doctor and a client in consultation, from the TECHCOMLIFE “Sống Trọn” documentary.",
+      },
+      "better-choice-award-tvc": {
+        title: "Better Choice Award",
+        summary: "A TVC produced for the Better Choice Award.",
+        imageAlt: "Night aerial of a lit-up city and river, from the Better Choice Award TVC.",
+      },
+      "kidplaza-2026-event": {
+        title: "KidPlaza — WeFamily Awards 2026",
+        summary: "Event films produced for KidPlaza’s WeFamily Awards 2026.",
+        imageAlt: "Parents reading a book with their young daughter, from the WeFamily Awards 2026 event film.",
+      },
+      "kol-koc-tin-nhiem-tvc": {
+        title: "KOL/KOC — Tín Nhiệm Người Có Ảnh Hưởng",
+        summary: "A TVC produced for the “Tín nhiệm người có ảnh hưởng” KOL/KOC credibility campaign.",
+        imageAlt: "Three young creators in a meeting by an office window, from the KOL/KOC credibility TVC.",
+      },
       "sun-phuquoc-airways-tvc": {
         title: "Sun PhuQuoc Airways",
         summary: "A TVC produced for Sun PhuQuoc Airways.",
